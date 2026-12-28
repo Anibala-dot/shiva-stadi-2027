@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHIVA STADI 2027 | Roma</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:#c5a15b}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:13px}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding:70px 10%;background:linear-gradient(90deg,#080808 15%,#080808bb),url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=1600') center/cover}
+.tag{color:#c5a15b;letter-spacing:5px;font-size:13px}
+h1{font-size:clamp(65px,12vw,130px);line-height:.9;margin:25px 0}
+h1 span{color:#c5a15b}
+.hero p{font-size:18px;color:#ccc;margin-bottom:12px}
+.btn{display:inline-block;background:#c5a15b;color:#090909;padding:17px 30px;text-decoration:none;font-weight:bold;margin-top:25px;width:max-content}
+section{padding:75px 10%;text-align:center}
+h2{font-size:35px;margin-bottom:25px}
+.gold{color:#c5a15b}
+.details{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:35px}
+.item{padding:35px 15px;border:1px solid #444}
+.item h3{color:#c5a15b;margin-bottom:12px}
+.item p{color:#ccc}
+.ticket{background:#141414}
+footer{text-align:center;padding:30px;color:#888;border-top:1px solid #333;font-size:12px}
+@media(max-width:600px){nav{display:none}.details{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SHIVA<span>.</span></div>
+<nav>
+<a href="#concerto">CONCERTO</a>
+<a href="#biglietti">BIGLIETTI</a>
+<a href="#info">INFO</a>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="concerto">
+<div class="tag">IL GRANDE EVENTO · ROMA 2027</div>
+<h1>SHIVA<br><span>STADI</span></h1>
+<p>12 LUGLIO 2027 · STADIO OLIMPICO</p>
+<p>Una notte. Un palco. Un'esperienza indimenticabile.</p>
+<a class="btn" href="#biglietti">SCOPRI I BIGLIETTI →</a>
+</div>
+
+<section id="info">
+<div class="tag">SAVE THE DATE</div>
+<h2>ROMA, CI <span class="gold">VEDIAMO.</span></h2>
+<div class="details">
+<div class="item"><h3>DATA</h3><p>12 Luglio 2027</p></div>
+<div class="item"><h3>ORARIO</h3><p>Ore 21:00</p></div>
+<div class="item"><h3>LOCATION</h3><p>Stadio Olimpico, Roma</p></div>
+</div>
+</section>
+
+<section class="ticket" id="biglietti">
+<div class="tag">VIVI L'ESPERIENZA</div>
+<h2>PRENOTA IL TUO <span class="gold">POSTO.</span></h2>
+<p>Biglietti standard a partire da €49.</p>
+<p style="color:#aaa;margin-top:15px">Disponibilità e settori da verificare tramite il venditore ufficiale.</p>
+<a class="btn" href="#info">INFORMAZIONI BIGLIETTI</a>
+</section>
+</main>
+
+<footer>
+SHIVA STADI 2027 · ROMA, ITALIA<br><br>
+Informazioni sull'evento soggette a conferma ufficiale.
+</footer>
+</body>
+</html>
