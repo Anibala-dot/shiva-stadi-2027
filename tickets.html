@@ -54,13 +54,13 @@ footer{text-align:center;color:#777;font-size:11px;padding:22px;border-top:1px s
  </div>
  <h2 class="section-title">Mappa dello stadio</h2>
  <div class="map-shell">
-  <p class="map-note">Tocca un settore sulla mappa oppure selezionalo dall'elenco qui sotto.</p>
+  <p class="map-note">Consulta la mappa ufficiale TicketOne. Se non riesci a usarla, scegli un settore dall'elenco accessibile dei biglietti.</p>
   <div class="stadium">
    <iframe class="official-map-frame" src="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" title="Mappa ufficiale dei posti TicketOne per SHIVA allo Stadio Olimpico" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
    <p style="text-align:center;margin:12px 0 0"><a class="map-fallback" href="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" target="_blank" rel="noopener">Apri la mappa ufficiale TicketOne in una nuova scheda ↗</a></p>
   </div>
   <div class="map-legend"><span><i class="dot"></i>Seleziona un settore</span><span><i class="dot red"></i>Settore selezionato</span></div>
-  <p class="disclaimer">Mappa ufficiale fornita da TicketOne. La visualizzazione incorporata potrebbe non caricarsi su alcuni browser; in tal caso apri la mappa direttamente su TicketOne.</p>
+  <p class="disclaimer">La mappa interattiva ufficiale TicketOne potrebbe non essere completamente accessibile con tecnologie assistive o non caricarsi su alcuni dispositivi. In alternativa, usa l’elenco dei settori qui sotto: ogni settore è selezionabile anche da tastiera. La disponibilità sul nostro sito non è aggiornata in tempo reale.</p>
  </div>
 
  <h2 class="section-title">Settori e prezzi</h2>
@@ -109,13 +109,13 @@ const total = document.getElementById("total");
 const emailBtn = document.getElementById("emailBtn");
 function choose(name){
  selected = tickets.find(t=>t.name===name);
- document.querySelectorAll(".ticket,.sector").forEach(el=>el.classList.toggle("active",el.dataset.sector===name || el.dataset.name===name));
+ document.querySelectorAll(".ticket,.sector").forEach(el=>{const active=el.dataset.sector===name || el.dataset.name===name;el.classList.toggle("active",active);if(el.classList.contains("ticket"))el.setAttribute("aria-pressed",String(active));});
  details.innerHTML = `<h3>${selected.name}</h3><div class="price">${money(selected.price)}</div><p class="status">Disponibilità: DA CONFERMARE</p><p class="muted">Prezzo indicativo per biglietto. La disponibilità e il prezzo finale devono essere confermati via email.</p>`;
  update();
 }
 tickets.forEach(t=>{
  const b=document.createElement("button");b.type="button";b.className="ticket";b.dataset.name=t.name;
- b.innerHTML=`<strong>${t.name}</strong><span class="price">${money(t.price)}</span><span class="status">● Da confermare</span>`;
+ b.setAttribute("aria-label",`${t.name}, ${money(t.price)} per biglietto. Disponibilità da confermare`);b.setAttribute("aria-pressed","false");b.innerHTML=`<strong>${t.name}</strong><span class="price">${money(t.price)}</span><span class="status">● Da confermare</span>`;
  b.addEventListener("click",()=>choose(t.name));list.appendChild(b);
 });
 document.querySelectorAll(".sector").forEach(s=>s.addEventListener("click",()=>choose(s.dataset.sector)));
