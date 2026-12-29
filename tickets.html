@@ -58,14 +58,14 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 <section class="event-head"><div><small>Concerto · Roma</small><h1>SHIVA — Stadio Olimpico</h1><p>12 luglio 2027 · Ore 21:00 · Roma, Italia</p></div><div class="event-date"><strong>12 LUGLIO 2027</strong><span>INIZIO INDICATO · 21:00</span></div></section>
 <div class="layout">
 <div>
-<section class="panel" id="settori"><div class="panel-head"><h2>Scegli il settore sulla pianta</h2><p>Seleziona una delle aree dello stadio o una categoria nell’elenco per preparare la richiesta.</p></div><div class="panel-body"><div class="toolbar"><strong>Seleziona il tuo settore</strong><span>Prezzi indicativi · EUR</span></div>
+<section class="panel" id="settori"><div class="panel-head"><h2>Scelta in pianta</h2><p>Consulta la mappa ufficiale TicketOne dell’evento SHIVA Roma. Per la selezione visiva dei posti, apri la pianta interattiva originale.</p></div><div class="panel-body"><div class="toolbar"><strong>Settori e prezzi</strong><span>Prezzi TicketOne · commissioni escluse</span></div>
 <div class="seatmap-shell">
  <div class="map-top">
   <button type="button" class="category-trigger" id="categoryToggle" aria-expanded="false" aria-controls="categoryMenu">
    <span class="category-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-   <strong id="categoryLabel">All categories</strong><span class="category-chevron" aria-hidden="true">⌄</span>
+   <strong id="categoryLabel">Tutte le categorie</strong><span class="category-chevron" aria-hidden="true">⌄</span>
   </button>
-  <span>Biglietti standard e pacchetti VIP · commissioni escluse</span>
+  <span>Settori e pacchetti · prezzi in euro</span>
  </div>
  <div class="category-menu" id="categoryMenu" hidden>
   <div class="ticket-list" id="tickets"></div>
@@ -73,8 +73,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
  <div class="map-viewport">
   <iframe class="official-seatmap" title="Pianta interattiva ufficiale TicketOne — SHIVA, Stadio Olimpico Roma" src="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
  </div>
- <div class="map-key"><span>Pianta ufficiale TicketOne per l’evento SHIVA Roma.</span><a href="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" target="_blank" rel="noopener">Apri la pianta a schermo intero</a></div>
- <p class="map-hint">La pianta è caricata direttamente da TicketOne per SHIVA allo Stadio Olimpico di Roma (12 luglio 2027). Se non si apre nel riquadro, usa il collegamento per aprirla direttamente su TicketOne. Disponibilità da confermare via email.</p>
+ <div class="map-key"><span>Pianta ufficiale TicketOne · SHIVA · Roma</span><a href="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" target="_blank" rel="noopener">Apri la pianta interattiva ↗</a></div>
+ <p class="map-hint">La mappa proviene direttamente da TicketOne per questo evento (12 luglio 2027). Se il riquadro non viene visualizzato, apri la pianta interattiva originale. Questa pagina raccoglie richieste informative: non vende biglietti e non effettua pagamenti.</p>
  <div class="note" style="margin-top:14px"><strong>Pacchetti VIP — SHIVA Roma</strong><br><b>Early Entry Prato Gold · €145</b>: 1 biglietto Prato Gold e ingresso anticipato riservato con staff dedicato.<br><b>Early Entry Platinum – Prato Gold · €175</b>: include quanto previsto dall’Early Entry, più un gadget esclusivo in edizione limitata.<br><small>Non è prevista un’area separata all’interno del Prato Gold. L’artista non partecipa alle attività del pacchetto. Commissioni escluse.</small></div>
 </div></div></section>
 <div class="note" id="note"><strong>Informazioni importanti:</strong> le disponibilità non sono aggiornate in tempo reale. Tutti i settori sono da confermare. Il prezzo finale e le modalità di acquisto saranno comunicati via email. Questo sito non effettua pagamenti né conferma prenotazioni.</div>
@@ -137,7 +137,7 @@ categoryToggle.addEventListener("click",()=>{
  const open=categoryMenu.hidden;
  categoryMenu.hidden=!open;
  categoryToggle.setAttribute("aria-expanded",String(open));
- if(open)categoryLabel.textContent="All categories";
+ if(open)categoryLabel.textContent="Tutte le categorie";
 });
 document.querySelectorAll(".map-zone").forEach(zone=>{
  zone.addEventListener("click",()=>{
