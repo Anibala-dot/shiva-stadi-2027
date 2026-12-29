@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>SHIVA STADI 2027 | Biglietti</title>
+<style>
+:root{--bg:#09090b;--panel:#141418;--panel2:#1b1b21;--red:#d71932;--gold:#d8b56d;--white:#f7f5f1;--muted:#a6a2a0;--line:#343139}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3b1019 0,transparent 42%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{padding:26px 18px 20px;text-align:center;border-bottom:1px solid #29252a}
+.eyebrow{color:var(--gold);letter-spacing:.25em;font-size:11px;font-weight:bold}.brand{font-size:clamp(34px,9vw,68px);font-weight:900;letter-spacing:-.06em;margin:8px 0 0}.brand span{color:var(--red)}.event{color:#ddd;margin:7px 0 0;font-size:14px;letter-spacing:.04em}
+.wrap{width:min(1040px,100%);margin:auto;padding:22px 15px 50px}.intro{text-align:center;margin:5px auto 22px;max-width:700px}.intro h1{font-size:clamp(23px,5vw,34px);margin:0 0 8px}.intro p{color:var(--muted);line-height:1.55;margin:0}
+.section-title{font-size:18px;margin:26px 0 12px;letter-spacing:.02em}
+.map-shell{background:linear-gradient(145deg,#19191e,#101014);border:1px solid var(--line);border-radius:18px;padding:15px;overflow:hidden}
+.map-note{font-size:12px;color:var(--muted);text-align:center;margin:2px 0 12px}
+.stadium{max-width:650px;margin:auto;position:relative}
+svg{width:100%;height:auto;display:block}
+.sector{fill:#35343b;stroke:#8b7e7d;stroke-width:2;cursor:pointer;transition:.18s}
+.sector:hover,.sector.active{fill:var(--red);stroke:#fff}
+.field{fill:#24543c;stroke:#6e9a78;stroke-width:2}.field-line{fill:none;stroke:#b7d1b9;stroke-width:1.4;opacity:.8}
+.map-label{font: bold 13px Arial;fill:#fff;pointer-events:none;text-anchor:middle}
+.map-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:12px 0 2px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#35343b;border:1px solid #8b7e7d}.dot.red{background:var(--red);border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.ticket{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--white);cursor:pointer;min-height:112px;transition:.18s}
+.ticket:hover,.ticket.active{border-color:var(--red);background:#211419}.ticket strong{display:block;font-size:15px;margin-bottom:8px}.price{font-size:22px;font-weight:800;color:var(--gold)}.status{font-size:11px;color:#e2c98e;margin-top:8px;display:block}
+.details{margin-top:14px;padding:17px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.details h3{margin:0 0 8px;font-size:19px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select{width:100%;background:#0e0e12;border:1px solid #46414a;border-radius:9px;color:#fff;padding:12px;font-size:15px}
+.total{font-size:19px;font-weight:bold;color:var(--gold);margin:14px 0}
+.cta{display:block;width:100%;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:15px;text-align:center;text-decoration:none;cursor:pointer}.cta:active{transform:scale(.99)}
+.disclaimer{font-size:11px;color:#aaa;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#777;font-size:11px;padding:22px;border-top:1px solid #242228}
+@media(max-width:560px){.order-grid{grid-template-columns:1fr}.wrap{padding-left:12px;padding-right:12px}.map-shell{padding:8px}}
+
+.milan-banner{margin:0 auto 24px;max-width:760px;border:1px solid #4a3437;border-radius:16px;overflow:hidden;background:#111}
+.milan-banner img{display:block;width:100%;height:auto}
+.milan-banner-caption{padding:12px 15px;text-align:center;color:#e7d8d8;font-size:12px;letter-spacing:.08em}
+.milan-banner-caption strong{color:#e6c47a}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">ROMA · 12 LUGLIO 2027</div>
+ <div class="brand">SHIVA <span>STADI</span> 2027</div>
+ <p class="event">STADIO OLIMPICO · ROMA</p>
+</header>
+<main class="wrap">
+ 
+ <section class="milan-banner" aria-label="Concerto SHIVA a Milano">
+  <img src="assets/shiva-san-siro-milano-banner.png" alt="SHIVA San Siro 2027 Milano, 18 luglio">
+  <div class="milan-banner-caption"><strong>PROSSIMO APPUNTAMENTO · MILANO</strong> — STADIO SAN SIRO · 18 LUGLIO 2027</div>
+ </section>
+\n <div class="intro">
+  <h1>Seleziona il tuo settore</h1>
+  <p>Consulta i prezzi indicativi e lo stato informativo dei settori. Per richiedere i biglietti, invia un'email al contatto indicato.</p>
+ </div>
+ <h2 class="section-title">Mappa dello stadio</h2>
+ <div class="map-shell">
+  <p class="map-note">Tocca un settore sulla mappa oppure selezionalo dall'elenco qui sotto.</p>
+  <div class="stadium">
+   <svg viewBox="0 0 640 390" role="img" aria-label="Mappa schematica dei settori dello Stadio Olimpico">
+    <path class="sector" data-sector="Ottavo Settore – Visibilità Limitata" d="M218 22 Q320 -2 422 22 L405 67 Q320 49 235 67Z"/>
+    <path class="sector" data-sector="Settimo Settore" d="M235 72 Q320 54 405 72 L390 111 Q320 96 250 111Z"/>
+    <path class="sector" data-sector="Sesto Settore" d="M250 116 Q320 101 390 116 L378 153 Q320 141 262 153Z"/>
+    <path class="sector" data-sector="Quinto Settore" d="M265 158 Q320 146 375 158 L362 192 Q320 184 278 192Z"/>
+    <path class="sector" data-sector="Quarto Settore" d="M282 197 Q320 190 358 197 L350 228 Q320 222 290 228Z"/>
+    <path class="sector" data-sector="Terzo Settore" d="M294 233 Q320 229 346 233 L340 260 Q320 256 300 260Z"/>
+    <path class="sector" data-sector="Secondo Settore" d="M304 265 Q320 262 336 265 L332 291 Q320 288 308 291Z"/>
+    <path class="sector" data-sector="Primo Settore" d="M312 296 L328 296 L325 320 L315 320Z"/>
+    <path class="sector" data-sector="Prato" d="M35 116 Q110 69 194 102 L215 145 Q135 122 72 168Z"/>
+    <path class="sector" data-sector="Prato Gold" d="M445 102 Q530 69 605 116 L568 168 Q505 122 425 145Z"/>
+    <path class="sector" data-sector="Tribuna Stampa – Posti con Banco" d="M220 330 Q320 350 420 330 L405 366 Q320 383 235 366Z"/>
+    <path class="field" d="M230 155 Q320 120 410 155 L390 245 Q320 270 250 245Z"/>
+    <path class="field-line" d="M250 166 Q320 140 390 166 L375 234 Q320 252 265 234Z"/>
+    <path class="field-line" d="M320 145 L320 252 M265 200 Q320 220 375 200"/>
+    <text class="map-label" x="320" y="198">PALCO</text>
+    <text class="map-label" x="320" y="214" style="font-size:10px">CAMPO</text>
+   </svg>
+  </div>
+  <div class="map-legend"><span><i class="dot"></i>Seleziona un settore</span><span><i class="dot red"></i>Settore selezionato</span></div>
+  <p class="disclaimer">Mappa schematica a scopo informativo, non in scala e non utilizzabile per scegliere un posto numerato. Per la pianta ufficiale e i posti effettivi, consulta TicketOne.</p>
+ </div>
+
+ <h2 class="section-title">Settori e prezzi</h2>
+ <div class="grid" id="tickets"></div>
+ <div class="details" id="details" aria-live="polite">
+  <h3>Seleziona un settore</h3>
+  <p class="muted">Il prezzo e lo stato del settore compariranno qui.</p>
+ </div>
+ <h2 class="section-title">Richiedi i tuoi biglietti</h2>
+ <div class="details">
+  <p class="muted">Seleziona un settore, indica la quantità e prepara la tua richiesta via email.</p>
+  <div class="order-grid">
+   <div><label for="customer">Nome e cognome</label><input id="customer" placeholder="Il tuo nome"></div>
+   <div><label for="quantity">Numero di biglietti</label><select id="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+  </div>
+  <div class="total" id="total">Totale indicativo: —</div>
+  <a class="cta" id="emailBtn" href="mailto:shivaromaufficiale@gmail.com">RICHIEDI BIGLIETTI VIA EMAIL</a>
+  <p class="disclaimer">L'invio dell'email è una richiesta, non una prenotazione o una conferma d'acquisto. La disponibilità e il prezzo finale devono essere confermati via email prima di qualsiasi pagamento. Non effettuare pagamenti finché non hai ricevuto istruzioni verificate dal contatto ufficiale.</p>
+ </div>
+ <p class="disclaimer">Prezzi riportati sulla base delle informazioni ricevute; disponibilità non collegata in tempo reale a TicketOne. Stato iniziale di tutti i settori: <b>Da confermare</b>.</p>
+ <p><a href="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" target="_blank" rel="noopener" style="color:#e5c77e">Apri la mappa ufficiale TicketOne ↗</a></p>
+</main>
+<footer>SHIVA STADI 2027 · ROMA · 12 LUGLIO 2027</footer>
+<script>
+const tickets = [
+ {name:"Ottavo Settore – Visibilità Limitata",price:45},
+ {name:"Settimo Settore",price:49},
+ {name:"Sesto Settore",price:55},
+ {name:"Quinto Settore",price:59},
+ {name:"Quarto Settore",price:65},
+ {name:"Terzo Settore",price:69},
+ {name:"Prato",price:69},
+ {name:"Secondo Settore",price:75},
+ {name:"Prato Gold",price:89},
+ {name:"Primo Settore",price:92},
+ {name:"Tribuna Stampa – Posti con Banco",price:92},
+ {name:"Early Entry Prato Gold",price:145},
+ {name:"Early Entry Platinum – Prato Gold",price:175}
+];
+let selected = null;
+const money = n => new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+const list = document.getElementById("tickets");
+const details = document.getElementById("details");
+const quantity = document.getElementById("quantity");
+const total = document.getElementById("total");
+const emailBtn = document.getElementById("emailBtn");
+function choose(name){
+ selected = tickets.find(t=>t.name===name);
+ document.querySelectorAll(".ticket,.sector").forEach(el=>el.classList.toggle("active",el.dataset.sector===name || el.dataset.name===name));
+ details.innerHTML = `<h3>${selected.name}</h3><div class="price">${money(selected.price)}</div><p class="status">Disponibilità: DA CONFERMARE</p><p class="muted">Prezzo indicativo per biglietto. La disponibilità e il prezzo finale devono essere confermati via email.</p>`;
+ update();
+}
+tickets.forEach(t=>{
+ const b=document.createElement("button");b.type="button";b.className="ticket";b.dataset.name=t.name;
+ b.innerHTML=`<strong>${t.name}</strong><span class="price">${money(t.price)}</span><span class="status">● Da confermare</span>`;
+ b.addEventListener("click",()=>choose(t.name));list.appendChild(b);
+});
+document.querySelectorAll(".sector").forEach(s=>s.addEventListener("click",()=>choose(s.dataset.sector)));
+function update(){
+ if(!selected){total.textContent="Totale indicativo: —";return}
+ const qty=Number(quantity.value), sum=selected.price*qty;
+ total.textContent=`Totale indicativo: ${money(sum)}`;
+ const name=document.getElementById("customer").value.trim()||"[Nome e cognome]";
+ const subject=`Richiesta biglietti SHIVA STADI 2027 - ${selected.name}`;
+ const body=`Buongiorno,\n\nvorrei richiedere informazioni e disponibilità per i seguenti biglietti:\n\nNome e cognome: ${name}\nEvento: SHIVA STADI 2027 - Roma, Stadio Olimpico - 12 luglio 2027\nSettore: ${selected.name}\nQuantità: ${qty}\nPrezzo indicativo unitario: ${money(selected.price)}\nTotale indicativo: ${money(sum)}\n\nVi chiedo gentilmente di confermare disponibilità, prezzo finale e modalità ufficiali per procedere.\n\nGrazie.`;
+ emailBtn.href=`mailto:shivaromaufficiale@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+quantity.addEventListener("change",update);
+document.getElementById("customer").addEventListener("input",update);
+update();
+</script>
+</body>
+</html>
