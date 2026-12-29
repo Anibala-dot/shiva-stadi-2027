@@ -65,7 +65,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
    <span class="category-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
    <strong id="categoryLabel">All categories</strong><span class="category-chevron" aria-hidden="true">⌄</span>
   </button>
-  <span>Consulta la mappa e scegli una categoria dall’elenco</span>
+  <span>Biglietti standard e pacchetti VIP · commissioni escluse</span>
  </div>
  <div class="category-menu" id="categoryMenu" hidden>
   <div class="ticket-list" id="tickets"></div>
@@ -77,6 +77,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
  </div>
  <div class="map-key"><span><i class="map-dot" style="background:#ed62ca"></i>Prato Gold</span><span><i class="map-dot" style="background:#fff000"></i>Lawn</span><span><i class="map-dot" style="background:#08a9d5"></i>First Sector</span><span><i class="map-dot" style="background:#a00d58"></i>Second Sector</span><span><i class="map-dot" style="background:#f00062"></i>Third Sector</span><span><i class="map-dot" style="background:#3028e8"></i>Fourth Sector</span><span><i class="map-dot" style="background:#f59a13"></i>Fifth Sector</span><span><i class="map-dot" style="background:#bd9be9"></i>Sixth Sector</span></div>
  <p class="map-hint">La mappa è visualizzata con le sue proporzioni originali, senza deformazioni. Seleziona una categoria dall’elenco; disponibilità da confermare via email.</p>
+ <div class="note" style="margin-top:14px"><strong>Pacchetti VIP — SHIVA Roma</strong><br><b>Early Entry Prato Gold · €145</b>: 1 biglietto Prato Gold e ingresso anticipato riservato con staff dedicato.<br><b>Early Entry Platinum – Prato Gold · €175</b>: include quanto previsto dall’Early Entry, più un gadget esclusivo in edizione limitata.<br><small>Non è prevista un’area separata all’interno del Prato Gold. L’artista non partecipa alle attività del pacchetto. Commissioni escluse.</small></div>
 </div></div></section>
 <div class="note" id="note"><strong>Informazioni importanti:</strong> le disponibilità non sono aggiornate in tempo reale. Tutti i settori sono da confermare. Il prezzo finale e le modalità di acquisto saranno comunicati via email. Questo sito non effettua pagamenti né conferma prenotazioni.</div>
 </div>
@@ -98,7 +99,9 @@ const data=[
  ["Third Sector",69,"#f00062"],
  ["Fourth Sector",65,"#3028e8"],
  ["Fifth Sector",59,"#f59a13"],
- ["Sixth Sector",55,"#bd9be9"]
+ ["Sixth Sector",55,"#bd9be9"],
+ ["Early Entry Prato Gold",145,"#c49a37"],
+ ["Early Entry Platinum – Prato Gold",175,"#9b7a32"]
 ];
 let chosen=null;
 const money=v=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
@@ -146,7 +149,7 @@ document.querySelectorAll(".map-zone").forEach(zone=>{
  });
 });
 const quantity=document.getElementById("quantity"),customer=document.getElementById("customer"),total=document.getElementById("total"),email=document.getElementById("email");
-function update(){if(!chosen){total.textContent="—";return}const qty=Number(quantity.value),sum=qty*chosen.price;total.textContent=money(sum);const subject="Richiesta biglietti SHIVA - "+chosen.name;const body="Buongiorno,\n\nvorrei ricevere informazioni sulla disponibilità dei biglietti.\n\nNome e cognome: "+(customer.value.trim()||"[Nome e cognome]")+"\nEvento: SHIVA — Stadio Olimpico, Roma, 12 luglio 2027\nSettore: "+chosen.name+"\nQuantità: "+qty+"\nPrezzo indicativo unitario: "+money(chosen.price)+"\nTotale indicativo: "+money(sum)+"\n\nChiedo gentilmente conferma della disponibilità, del prezzo finale e delle modalità ufficiali per procedere.\n\nGrazie.";email.href="mailto:shivaromaufficiale@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
+function update(){if(!chosen){total.textContent="—";return}const qty=Number(quantity.value),sum=qty*chosen.price;total.textContent=money(sum);const subject="Richiesta biglietti SHIVA - "+chosen.name;const body="Buongiorno,\n\nvorrei ricevere informazioni sulla disponibilità dei biglietti.\n\nNome e cognome: "+(customer.value.trim()||"[Nome e cognome]")+"\nEvento: SHIVA — Stadio Olimpico, Roma, 12 luglio 2027\nSettore: "+chosen.name+"\nQuantità: "+qty+"\nPrezzo indicativo unitario: "+money(chosen.price)+" (commissioni escluse)\nTotale indicativo: "+money(sum)+" (commissioni escluse)\n\nChiedo gentilmente conferma della disponibilità, del prezzo finale e delle modalità ufficiali per procedere.\n\nGrazie.";email.href="mailto:shivaromaufficiale@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
 quantity.addEventListener("change",update);customer.addEventListener("input",update);
 const b=document.querySelector(".menu"),n=document.querySelector(".nav");b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Chiudi menu":"Apri menu");b.textContent=o?"×":"☰"});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{n.classList.remove("open");b.setAttribute("aria-expanded","false");b.textContent="☰"}));
 </script>
