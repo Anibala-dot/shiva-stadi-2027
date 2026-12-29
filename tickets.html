@@ -16,10 +16,12 @@ header{padding:26px 18px 20px;text-align:center;border-bottom:1px solid #29252a}
 .map-note{font-size:12px;color:var(--muted);text-align:center;margin:2px 0 12px}
 .stadium{max-width:650px;margin:auto;position:relative}
 svg{width:100%;height:auto;display:block}
-.sector{fill:#35343b;stroke:#8b7e7d;stroke-width:2;cursor:pointer;transition:.18s}
-.sector:hover,.sector.active{fill:var(--red);stroke:#fff}
-.field{fill:#24543c;stroke:#6e9a78;stroke-width:2}.field-line{fill:none;stroke:#b7d1b9;stroke-width:1.4;opacity:.8}
-.map-label{font: bold 13px Arial;fill:#fff;pointer-events:none;text-anchor:middle}
+.sector{fill:#292a31;stroke:#77717a;stroke-width:2;cursor:pointer;transition:fill .18s,stroke .18s}
+.sector:hover,.sector.active{fill:var(--red);stroke:#fff;stroke-width:3}
+.field{fill:#173c2d;stroke:#7eaa8c;stroke-width:2}.field-line{fill:none;stroke:#a9c8b1;stroke-width:1.5;opacity:.8}
+.map-label{font:bold 12px Arial;fill:#fff;pointer-events:none;text-anchor:middle}
+.map-small{font:bold 10px Arial;fill:#eee;pointer-events:none;text-anchor:middle}
+.stand-label{font:bold 11px Arial;fill:#d8b56d;letter-spacing:1.5px;text-anchor:middle;pointer-events:none}
 .map-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:12px 0 2px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#35343b;border:1px solid #8b7e7d}.dot.red{background:var(--red);border-color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 .ticket{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--white);cursor:pointer;min-height:112px;transition:.18s}
@@ -60,23 +62,34 @@ footer{text-align:center;color:#777;font-size:11px;padding:22px;border-top:1px s
  <div class="map-shell">
   <p class="map-note">Tocca un settore sulla mappa oppure selezionalo dall'elenco qui sotto.</p>
   <div class="stadium">
-   <svg viewBox="0 0 640 390" role="img" aria-label="Mappa schematica dei settori dello Stadio Olimpico">
-    <path class="sector" data-sector="Ottavo Settore – Visibilità Limitata" d="M218 22 Q320 -2 422 22 L405 67 Q320 49 235 67Z"/>
-    <path class="sector" data-sector="Settimo Settore" d="M235 72 Q320 54 405 72 L390 111 Q320 96 250 111Z"/>
-    <path class="sector" data-sector="Sesto Settore" d="M250 116 Q320 101 390 116 L378 153 Q320 141 262 153Z"/>
-    <path class="sector" data-sector="Quinto Settore" d="M265 158 Q320 146 375 158 L362 192 Q320 184 278 192Z"/>
-    <path class="sector" data-sector="Quarto Settore" d="M282 197 Q320 190 358 197 L350 228 Q320 222 290 228Z"/>
-    <path class="sector" data-sector="Terzo Settore" d="M294 233 Q320 229 346 233 L340 260 Q320 256 300 260Z"/>
-    <path class="sector" data-sector="Secondo Settore" d="M304 265 Q320 262 336 265 L332 291 Q320 288 308 291Z"/>
-    <path class="sector" data-sector="Primo Settore" d="M312 296 L328 296 L325 320 L315 320Z"/>
-    <path class="sector" data-sector="Prato" d="M35 116 Q110 69 194 102 L215 145 Q135 122 72 168Z"/>
-    <path class="sector" data-sector="Prato Gold" d="M445 102 Q530 69 605 116 L568 168 Q505 122 425 145Z"/>
-    <path class="sector" data-sector="Tribuna Stampa – Posti con Banco" d="M220 330 Q320 350 420 330 L405 366 Q320 383 235 366Z"/>
-    <path class="field" d="M230 155 Q320 120 410 155 L390 245 Q320 270 250 245Z"/>
-    <path class="field-line" d="M250 166 Q320 140 390 166 L375 234 Q320 252 265 234Z"/>
-    <path class="field-line" d="M320 145 L320 252 M265 200 Q320 220 375 200"/>
-    <text class="map-label" x="320" y="198">PALCO</text>
-    <text class="map-label" x="320" y="214" style="font-size:10px">CAMPO</text>
+   <svg viewBox="0 0 720 500" role="img" aria-label="Mappa schematica dello stadio con settori selezionabili">
+    <defs>
+     <linearGradient id="bowl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#292832"/><stop offset="1" stop-color="#17171d"/></linearGradient>
+    </defs>
+    <rect x="10" y="10" width="700" height="480" rx="32" fill="url(#bowl)" stroke="#403b44"/>
+    <text class="stand-label" x="360" y="34">TRIBUNA NORD</text>
+    <path class="sector" data-sector="Ottavo Settore – Visibilità Limitata" d="M150 55 Q360 8 570 55 L550 105 Q360 65 170 105Z"/>
+    <path class="sector" data-sector="Settimo Settore" d="M170 111 Q360 73 550 111 L530 155 Q360 122 190 155Z"/>
+    <path class="sector" data-sector="Sesto Settore" d="M190 161 Q360 130 530 161 L510 202 Q360 176 210 202Z"/>
+    <path class="sector" data-sector="Quinto Settore" d="M210 208 Q360 184 510 208 L492 244 Q360 224 228 244Z"/>
+    <path class="sector" data-sector="Quarto Settore" d="M228 250 Q360 232 492 250 L475 282 Q360 268 245 282Z"/>
+    <path class="sector" data-sector="Terzo Settore" d="M245 288 Q360 276 475 288 L460 317 Q360 306 260 317Z"/>
+    <path class="sector" data-sector="Secondo Settore" d="M260 323 Q360 315 460 323 L445 350 Q360 342 275 350Z"/>
+    <path class="sector" data-sector="Primo Settore" d="M275 356 Q360 350 445 356 L430 380 Q360 374 290 380Z"/>
+    <path class="sector" data-sector="Prato" d="M45 150 Q92 105 145 125 L190 205 Q145 225 105 270 Q62 225 45 150Z"/>
+    <path class="sector" data-sector="Prato Gold" d="M575 125 Q628 105 675 150 Q658 225 615 270 Q575 225 530 205Z"/>
+    <path class="sector" data-sector="Tribuna Stampa – Posti con Banco" d="M290 400 Q360 390 430 400 L410 445 Q360 456 310 445Z"/>
+    <rect class="field" x="235" y="145" width="250" height="205" rx="24"/>
+    <path class="field-line" d="M250 160 H470 V335 H250Z M360 160 V335 M250 247 H470"/>
+    <circle class="field-line" cx="360" cy="247" r="31"/>
+    <circle cx="360" cy="247" r="3" fill="#b7d1b9"/>
+    <rect x="325" y="157" width="70" height="20" rx="4" fill="#d71932" stroke="#f4d9d9"/>
+    <text class="map-small" x="360" y="171">PALCO</text>
+    <text class="map-label" x="360" y="241">CAMPO</text>
+    <text class="map-small" x="360" y="258">STADIO OLIMPICO</text>
+    <text class="stand-label" x="92" y="294">PRATO</text>
+    <text class="stand-label" x="628" y="294">PRATO GOLD</text>
+    <text class="stand-label" x="360" y="474">TRIBUNA SUD</text>
    </svg>
   </div>
   <div class="map-legend"><span><i class="dot"></i>Seleziona un settore</span><span><i class="dot red"></i>Settore selezionato</span></div>
