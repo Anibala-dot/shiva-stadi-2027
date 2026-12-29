@@ -49,16 +49,34 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 <section class="panel" id="settori"><div class="panel-head"><h2>Scegli il settore sulla pianta</h2><p>Seleziona una delle aree dello stadio o una categoria nell’elenco per preparare la richiesta.</p></div><div class="panel-body"><div class="toolbar"><strong>Seleziona il tuo settore</strong><span>Prezzi indicativi · EUR</span></div>
 <div class="seatmap-shell">
  <div class="map-top"><strong>Pianta interattiva dello stadio</strong><span>Tocca un settore per selezionarlo</span></div>
- <svg class="seatmap" id="seatmap" viewBox="0 0 1000 690" role="group" aria-label="Pianta illustrata interattiva dello Stadio Olimpico con settori colorati e palco centrale">
- <rect x="5" y="5" width="990" height="680" rx="8" fill="#fff"/>
- <g fill="#e8e9eb" stroke="#c9cdd1" stroke-width="2"><path d="M125 175 Q180 55 330 42 L670 42 Q820 55 875 175 L925 290 Q945 365 900 440 L820 555 Q740 625 620 630 L380 630 Q260 625 180 555 L100 440 Q55 365 75 290Z"/><path d="M180 190 Q220 105 340 95 L660 95 Q780 105 820 190 L865 295 Q880 350 845 415 L770 520 Q700 575 610 580 L390 580 Q300 575 230 520 L155 415 Q120 350 135 295Z" fill="#fff"/></g>
- <g fill="#d5d7da" stroke="#fff" stroke-width="5"><path d="M205 165 Q245 100 345 95 L655 95 Q755 100 795 165 L760 205 Q730 165 650 160 L350 160 Q270 165 240 205Z"/><path d="M240 500 Q270 540 350 545 L650 545 Q730 540 760 500 L795 540 Q755 600 655 605 L345 605 Q245 600 205 540Z"/><path d="M130 225 Q95 320 145 430 L205 465 L235 425 Q190 350 205 270 L175 215Z"/><path d="M870 225 Q905 320 855 430 L795 465 L765 425 Q810 350 795 270 L825 215Z"/></g>
- <rect x="280" y="225" width="440" height="250" fill="#fff" stroke="#c7cbd0" stroke-width="1.5"/>
- <g fill="#fff000" stroke="#fff" stroke-width="3"><rect x="360" y="285" width="135" height="105"/><rect x="505" y="285" width="135" height="105"/></g>
- <rect x="360" y="395" width="280" height="35" fill="#ef65cf" stroke="#fff" stroke-width="3"/><rect x="360" y="438" width="280" height="70" fill="#fff" stroke="#c7cbd0" stroke-width="2"/>
- <g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#171717"><text x="427" y="345" font-size="17">Prato</text><text x="572" y="345" font-size="17">Prato</text><text x="500" y="418" font-size="17">PRATO GOLD</text><text x="500" y="480" font-size="30">PALCO</text></g>
+ <svg class="seatmap" id="seatmap" viewBox="0 0 1000 650" role="group" aria-label="Stadium seating plan based on the supplied TicketOne reference">
+ <rect width="1000" height="650" fill="#fff"/>
+ <!-- upper curved grandstand -->
+ <path d="M95 205 Q130 75 285 48 Q500 5 715 48 Q870 75 905 205 L855 225 Q820 120 700 100 Q500 55 300 100 Q180 120 145 225Z" fill="#e5e6e8" stroke="#c7c9cc" stroke-width="2"/>
+ <path d="M145 225 Q180 120 300 100 Q500 55 700 100 Q820 120 855 225" fill="none" stroke="#fff" stroke-width="4"/>
+ <text x="500" y="31" class="map-label" fill="#00bdbb">Tribuna Monte Mario</text>
+ <!-- side stands -->
+ <path d="M95 205 Q50 300 95 415 L155 445 L190 405 Q145 315 175 225Z" fill="#e5e6e8" stroke="#c7c9cc" stroke-width="2"/>
+ <path d="M905 205 Q950 300 905 415 L845 445 L810 405 Q855 315 825 225Z" fill="#e5e6e8" stroke="#c7c9cc" stroke-width="2"/>
+ <!-- lower grandstand -->
+ <path d="M155 445 Q245 545 390 555 L610 555 Q755 545 845 445 L810 405 Q730 490 605 500 L395 500 Q270 490 190 405Z" fill="#e5e6e8" stroke="#c7c9cc" stroke-width="2"/>
+ <text x="500" y="595" class="map-label" fill="#4135a8">Tribuna Tevere</text>
+ <!-- pitch / stage -->
+ <rect x="340" y="220" width="320" height="245" fill="#fff" stroke="#c8cbd0" stroke-width="2"/>
+ <rect x="405" y="230" width="190" height="86" fill="#fff000" stroke="#fff" stroke-width="3"/>
+ <text x="500" y="278" text-anchor="middle" font-size="17" font-weight="700" fill="#171717">Prato</text>
+ <rect x="405" y="320" width="190" height="35" fill="#ef65cf" stroke="#fff" stroke-width="3"/>
+ <text x="500" y="343" text-anchor="middle" font-size="14" font-weight="700" fill="#171717">Prato Gold</text>
+ <rect x="370" y="370" width="260" height="88" fill="#fff" stroke="#c7cbd0" stroke-width="2"/>
+ <text x="500" y="426" text-anchor="middle" font-size="29" font-weight="700" fill="#171717">PALCO</text>
  <g id="map-zones"></g>
- <g fill="#555" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle"><text x="500" y="28">TRIBUNA MONTE MARIO</text><text x="500" y="660">TRIBUNA TEVERE</text><text x="55" y="350" transform="rotate(-90 55 350)">DISTINTI SUD / CURVA SUD</text><text x="945" y="350" transform="rotate(90 945 350)">CURVA NORD / DISTINTI NORD</text></g>
+ <!-- sector names and stand labels -->
+ <text x="58" y="315" class="map-label" transform="rotate(-90 58 315)">Distinti Sud Ovest</text>
+ <text x="942" y="315" class="map-label" transform="rotate(90 942 315)">Distinti Nord Ovest</text>
+ <g fill="#4d5660" font-size="10" font-weight="700" text-anchor="middle">
+ <text x="250" y="147">TRIBUNA STAMPA</text><text x="750" y="147">TRIBUNA STAMPA</text>
+ <text x="260" y="530">Distinti Sud Est</text><text x="740" y="530">Distinti Nord Est</text>
+ </g>
  </svg>
  <div class="map-key"><span><i class="map-dot" style="background:#ef65cf"></i>Prato Gold · €89</span><span><i class="map-dot" style="background:#fff000"></i>Lawn · €69</span><span><i class="map-dot" style="background:#11a9dc"></i>First · €92</span><span><i class="map-dot" style="background:#a20d5a"></i>Second · €75</span><span><i class="map-dot" style="background:#ec0060"></i>Third · €69</span><span><i class="map-dot" style="background:#3028ed"></i>Fourth · €65</span><span><i class="map-dot" style="background:#ff970e"></i>Fifth · €59</span><span><i class="map-dot" style="background:#c39af4"></i>Sixth · €55</span></div>
  <p class="map-hint">Illustrazione vettoriale a colori ispirata alla pianta TicketOne fornita: ogni colore identifica la categoria e il relativo prezzo. Tocca un’area colorata per selezionarla e vedere il riepilogo. Le disponibilità non sono in tempo reale e devono essere confermate via email.</p>
@@ -91,15 +109,21 @@ function addMapZone(name,price,path,color,x,y,label){
  const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x);t.setAttribute("y",y);t.textContent=label;
  g.append(shape,t);g.addEventListener("click",()=>select(name,price,g));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(name,price,g)}});mapRoot.append(g);
 }
-addMapZone("First Sector",92,"M345 95 Q425 75 500 78 Q575 75 655 95 L640 155 Q570 140 500 142 Q430 140 360 155Z","#11a9dc",500,120,"FIRST SECTOR");
-addMapZone("Second Sector",75,"M240 165 Q270 155 360 155 L350 220 Q285 220 260 245 L205 215Z","#a20d5a",290,190,"SECOND");
-addMapZone("Third Sector",69,"M205 215 Q235 235 260 245 L235 425 Q205 445 175 430 Q135 350 155 275Z","#ec0060",195,330,"THIRD");
-addMapZone("Fourth Sector",65,"M795 215 Q765 235 740 245 L765 425 Q795 445 825 430 Q865 350 845 275Z","#3028ed",805,330,"FOURTH");
-addMapZone("Fifth Sector",59,"M790 165 Q820 190 845 275 L825 300 L765 265 Q760 220 740 205 L755 155Z","#ff970e",805,235,"FIFTH");
-addMapZone("Sixth Sector",55,"M210 165 Q180 190 155 275 L175 300 L235 265 Q240 220 260 205 L245 155Z","#c39af4",195,235,"SIXTH");
-addMapZone("Lawn",69,"M360 285 H495 V390 H360Z","#fff000",427,345,"LAWN");
-addMapZone("Lawn",69,"M505 285 H640 V390 H505Z","#fff000",572,345,"LAWN");
-addMapZone("Prato Gold",89,"M360 395 H640 V430 H360Z","#ef65cf",500,418,"PRATO GOLD");
+// Sector geometry follows the supplied TicketOne stadium map: curved upper stand, side curves and lower stand.
+addMapZone("First Sector",92,"M285 48 Q500 5 715 48 L700 100 Q500 55 300 100Z","#11a9dc",500,76,"TRIBUNA STAMPA");
+addMapZone("Second Sector",75,"M715 48 Q790 62 840 115 L805 150 Q760 110 700 100Z","#a20d5a",770,91,"SECOND");
+addMapZone("Third Sector",69,"M840 115 Q885 155 905 205 L855 225 Q835 180 805 150Z","#ec0060",866,178,"THIRD");
+addMapZone("Fourth Sector",65,"M905 205 Q950 300 905 415 L845 445 Q875 330 855 225Z","#3028ed",890,328,"FOURTH");
+addMapZone("Fifth Sector",59,"M855 225 L905 205 Q925 245 934 290 L875 310 Q868 260 855 225Z","#ff970e",900,265,"FIFTH");
+addMapZone("Sixth Sector",55,"M95 205 Q50 300 95 415 L155 445 Q125 330 145 225Z","#c39af4",105,330,"SIXTH");
+addMapZone("Second Sector",75,"M285 48 Q210 58 160 115 L195 150 Q240 110 300 100Z","#a20d5a",220,91,"SECOND");
+addMapZone("Third Sector",69,"M160 115 Q115 155 95 205 L145 225 Q165 180 195 150Z","#ec0060",130,178,"THIRD");
+addMapZone("Fifth Sector",59,"M145 225 L95 205 Q75 245 66 290 L125 310 Q132 260 145 225Z","#ff970e",98,265,"FIFTH");
+addMapZone("Fourth Sector",65,"M95 205 Q50 300 95 415 L155 445 Q125 330 145 225Z","#3028ed",105,380,"FOURTH");
+addMapZone("Sixth Sector",55,"M190 405 Q270 490 395 500 L390 555 Q245 545 155 445Z","#c39af4",275,510,"SIXTH");
+addMapZone("Fourth Sector",65,"M810 405 Q730 490 605 500 L610 555 Q755 545 845 445Z","#3028ed",725,510,"FOURTH");
+addMapZone("Lawn",69,"M405 230 H595 V316 H405Z","#fff000",500,278,"PRATO");
+addMapZone("Prato Gold",89,"M405 320 H595 V355 H405Z","#ef65cf",500,343,"PRATO GOLD");
 const quantity=document.getElementById("quantity"),customer=document.getElementById("customer"),total=document.getElementById("total"),email=document.getElementById("email");
 function update(){if(!chosen){total.textContent="—";return}const qty=Number(quantity.value),sum=qty*chosen.price;total.textContent=money(sum);const subject="Richiesta biglietti SHIVA - "+chosen.name;const body="Buongiorno,\n\nvorrei ricevere informazioni sulla disponibilità dei biglietti.\n\nNome e cognome: "+(customer.value.trim()||"[Nome e cognome]")+"\nEvento: SHIVA — Stadio Olimpico, Roma, 12 luglio 2027\nSettore: "+chosen.name+"\nQuantità: "+qty+"\nPrezzo indicativo unitario: "+money(chosen.price)+"\nTotale indicativo: "+money(sum)+"\n\nChiedo gentilmente conferma della disponibilità, del prezzo finale e delle modalità ufficiali per procedere.\n\nGrazie.";email.href="mailto:shivaromaufficiale@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
 quantity.addEventListener("change",update);customer.addEventListener("input",update);
