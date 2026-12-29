@@ -1,168 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090b">
-<title>SHIVA STADI 2027 | Biglietti</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<meta name="description" content="Consulta la mappa dello Stadio Olimpico e i prezzi indicativi dei biglietti per SHIVA a Roma.">
+<title>Biglietti SHIVA — Roma, 12 luglio 2027</title>
 <style>
-:root{--bg:#09090b;--panel:#141418;--panel2:#1b1b21;--red:#d71932;--gold:#d8b56d;--white:#f7f5f1;--muted:#a6a2a0;--line:#343139}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3b1019 0,transparent 42%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-header{padding:26px 18px 20px;text-align:center;border-bottom:1px solid #29252a}
-.eyebrow{color:var(--gold);letter-spacing:.25em;font-size:11px;font-weight:bold}.brand{font-size:clamp(34px,9vw,68px);font-weight:900;letter-spacing:-.06em;margin:8px 0 0}.brand span{color:var(--red)}.event{color:#ddd;margin:7px 0 0;font-size:14px;letter-spacing:.04em}
-.wrap{width:min(1040px,100%);margin:auto;padding:22px 15px 50px}.intro{text-align:center;margin:5px auto 22px;max-width:700px}.intro h1{font-size:clamp(23px,5vw,34px);margin:0 0 8px}.intro p{color:var(--muted);line-height:1.55;margin:0}
-.section-title{font-size:18px;margin:26px 0 12px;letter-spacing:.02em}
-.map-shell{background:linear-gradient(145deg,#19191e,#101014);border:1px solid var(--line);border-radius:18px;padding:15px;overflow:hidden}
-.map-note{font-size:12px;color:var(--muted);text-align:center;margin:2px 0 12px}
-.stadium{width:100%;margin:auto;position:relative}
-.official-map-frame{display:block;width:100%;height:680px;border:0;border-radius:12px;background:#fff}
-.map-fallback{display:inline-block;margin:12px auto 0;color:#e5c77e;text-decoration:underline;text-align:center}
-@media(max-width:560px){.official-map-frame{height:600px}}
-.sector{fill:#292a31;stroke:#77717a;stroke-width:2;cursor:pointer;transition:fill .18s,stroke .18s}
-.sector:hover,.sector.active{fill:var(--red);stroke:#fff;stroke-width:3}
-.field{fill:#173c2d;stroke:#7eaa8c;stroke-width:2}.field-line{fill:none;stroke:#a9c8b1;stroke-width:1.5;opacity:.8}
-.map-label{font:bold 12px Arial;fill:#fff;pointer-events:none;text-anchor:middle}
-.map-small{font:bold 10px Arial;fill:#eee;pointer-events:none;text-anchor:middle}
-.stand-label{font:bold 11px Arial;fill:#d8b56d;letter-spacing:1.5px;text-anchor:middle;pointer-events:none}
-.map-legend{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:12px 0 2px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#35343b;border:1px solid #8b7e7d}.dot.red{background:var(--red);border-color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.ticket{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;text-align:left;color:var(--white);cursor:pointer;min-height:112px;transition:.18s}
-.ticket:hover,.ticket.active{border-color:var(--red);background:#211419}.ticket strong{display:block;font-size:15px;margin-bottom:8px}.price{font-size:22px;font-weight:800;color:var(--gold)}.status{font-size:11px;color:#e2c98e;margin-top:8px;display:block}
-.details{margin-top:14px;padding:17px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
-.details h3{margin:0 0 8px;font-size:19px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.order-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
-label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}input,select{width:100%;background:#0e0e12;border:1px solid #46414a;border-radius:9px;color:#fff;padding:12px;font-size:15px}
-.total{font-size:19px;font-weight:bold;color:var(--gold);margin:14px 0}
-.cta{display:block;width:100%;border:0;border-radius:10px;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:15px;text-align:center;text-decoration:none;cursor:pointer}.cta:active{transform:scale(.99)}
-.disclaimer{font-size:11px;color:#aaa;line-height:1.5;margin-top:12px}
-footer{text-align:center;color:#777;font-size:11px;padding:22px;border-top:1px solid #242228}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
-a,button,input,select{-webkit-tap-highlight-color:transparent}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5c77e;outline-offset:3px}
-.ticket{min-height:48px;touch-action:manipulation}
-input,select{min-height:48px;font-size:16px}
-.cta{min-height:50px;display:flex;align-items:center;justify-content:center}
-.official-map-frame{max-width:100%}
-@media(max-width:760px){
- .wrap{width:100%;padding:18px 14px 40px}
- .brand{font-size:clamp(32px,10vw,54px)}
- .map-shell{padding:10px}
- .official-map-frame{height:620px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .ticket{padding:13px 11px;min-width:0;overflow-wrap:anywhere}
- .ticket strong{font-size:14px;line-height:1.35}
- .price{font-size:20px}
- .order-grid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:480px){
- .wrap{padding-left:11px;padding-right:11px}
- .eyebrow{font-size:10px;letter-spacing:.18em}
- .event{font-size:12px}
- .intro h1{font-size:26px}
- .section-title{font-size:17px}
- .official-map-frame{height:560px}
- .grid{grid-template-columns:1fr}
- .ticket{min-height:88px;padding:14px}
- .order-grid{grid-template-columns:1fr}
- .total{font-size:18px}
- .map-note{line-height:1.5;padding:0 4px}
- .map-fallback{padding:10px;line-height:1.5}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-
+:root{--ink:#17181b;--muted:#686b72;--line:#e2e3e6;--paper:#fff;--soft:#f4f5f7;--red:#d71936;--red-dark:#b8122b;--gold:#d7b66d;--night:#101114;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;background:#f5f6f7;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}a,button,input,select{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+.topline{background:#08090b;color:#c7c8cb;font-size:11px;letter-spacing:.08em}.topline .wrap{min-height:32px;display:flex;align-items:center;justify-content:space-between}
+header{background:var(--night);color:#fff;position:relative;z-index:5}.head{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{text-decoration:none;font-size:27px;font-weight:900;letter-spacing:.09em}.brand span{color:var(--gold)}.nav{display:flex;align-items:center;gap:28px}.nav a{text-decoration:none;color:#e8e8ea;font-size:13px;font-weight:700;letter-spacing:.04em}.nav a:hover{color:var(--gold)}.nav .nav-cta{background:var(--red);padding:12px 18px;border-radius:3px;color:white}.menu-toggle{display:none;border:1px solid #4b4d52;background:transparent;color:white;border-radius:3px;padding:10px 12px;font-size:20px;min-width:46px;min-height:44px}
+.breadcrumb{font-size:12px;color:var(--muted);padding:18px 0}.breadcrumb a{color:var(--muted);text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
+.event-head{background:#fff;border:1px solid var(--line);border-radius:5px;padding:25px 28px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.event-kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--red);text-transform:uppercase}.event-head h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:6px 0}.event-meta{color:var(--muted);font-size:14px}.event-date{text-align:right;border-left:1px solid var(--line);padding-left:28px}.event-date strong{display:block;font-size:20px}.event-date span{font-size:12px;color:var(--muted)}
+main{padding-bottom:64px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:22px;margin-top:22px;align-items:start}.main-col{min-width:0}.panel{background:#fff;border:1px solid var(--line);border-radius:5px;margin-bottom:18px;overflow:hidden}.panel-head{padding:19px 22px;border-bottom:1px solid var(--line)}.panel-head h2{font-size:19px;margin:0}.panel-head p{font-size:13px;color:var(--muted);margin:5px 0 0}.panel-body{padding:20px 22px}
+.method-tabs{display:flex;gap:10px;flex-wrap:wrap}.method-tab{border:1px solid #cfd1d5;background:#fff;color:var(--ink);border-radius:3px;min-height:46px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer}.method-tab[aria-pressed=true]{background:var(--night);color:#fff;border-color:var(--night)}.method-copy{font-size:13px;color:var(--muted);margin:13px 0 0}
+.map-frame{display:block;width:100%;height:670px;border:1px solid #d9dade;background:#fff;border-radius:3px}.map-fallback{display:inline-flex;margin-top:13px;color:#1459a6;font-size:13px;font-weight:700}.map-warning{background:#f5f6f8;border-left:3px solid var(--gold);padding:12px 14px;margin-top:14px;color:#555a62;font-size:12px;line-height:1.55}
+.ticket-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ticket-card{width:100%;min-height:106px;background:#fff;border:1px solid #dfe0e3;border-radius:4px;padding:15px;text-align:left;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;gap:8px}.ticket-card:hover{border-color:#888}.ticket-card[aria-pressed=true]{border:2px solid var(--red);padding:14px;background:#fff9fa}.ticket-name{font-size:14px;font-weight:800;line-height:1.35}.ticket-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:20px;font-weight:900}.status{font-size:10px;color:#7b5c17;font-weight:800;white-space:nowrap}
+.summary{position:sticky;top:16px}.summary .panel-head{background:#fafafa}.summary-event{font-size:13px;color:var(--muted);line-height:1.6}.selected-name{font-weight:800;margin:14px 0 3px}.selected-price{font-size:25px;font-weight:900}.empty{color:var(--muted);font-size:13px}.form-row{margin-top:14px}.form-row label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}.form-row input,.form-row select{width:100%;height:48px;border:1px solid #cfd1d5;border-radius:3px;background:white;padding:0 12px;font-size:16px;color:var(--ink)}.total{display:flex;justify-content:space-between;gap:10px;padding:15px 0;margin-top:12px;border-top:1px solid var(--line);font-size:13px}.total strong{font-size:18px}.order-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:12px;background:var(--red);color:white;border:0;border-radius:3px;text-decoration:none;font-size:13px;font-weight:900;letter-spacing:.03em;text-align:center}.order-btn:hover{background:var(--red-dark)}.fineprint{font-size:11px;color:var(--muted);line-height:1.55;margin:13px 0 0}
+.notice{padding:16px 18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);font-size:12px;color:#555a62;line-height:1.55;margin-top:18px}
+footer{background:#090a0c;color:#b6b7bb;padding:32px 0;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{font-size:18px;font-weight:900;letter-spacing:.1em;color:white}.footer-brand span{color:var(--gold)}footer a{color:white;text-decoration:none}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr) 280px;gap:14px}.panel-body{padding:17px}.ticket-list{grid-template-columns:1fr}.map-frame{height:620px}}
+@media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}.topline .wrap{justify-content:center}.topline .wrap span:last-child{display:none}.head{min-height:68px}.brand{font-size:25px}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.nav{display:none;position:absolute;top:100%;left:0;right:0;background:#15161a;padding:10px 16px 18px;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid #34353a}.nav.open{display:flex}.nav a{padding:15px 8px;border-bottom:1px solid #303137}.nav .nav-cta{text-align:center;margin-top:12px;border:0}.event-head{grid-template-columns:1fr;padding:20px}.event-date{text-align:left;border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.layout{grid-template-columns:1fr}.summary{position:static;order:-1}.ticket-list{grid-template-columns:repeat(2,minmax(0,1fr))}.map-frame{height:600px}.footer-inner{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.wrap{width:calc(100% - 26px)}.event-head h1{font-size:27px}.event-meta{font-size:13px}.panel-head{padding:16px}.panel-body{padding:14px}.ticket-list{grid-template-columns:1fr}.ticket-card{min-height:88px}.map-frame{height:540px}.method-tab{flex:1}.breadcrumb{padding:14px 0}.summary .panel-body{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
- <div class="eyebrow">ROMA · 12 LUGLIO 2027</div>
- <div class="brand">SHIVA <span>STADI</span> 2027</div>
- <p class="event">STADIO OLIMPICO · ROMA</p>
-</header>
+<div class="topline"><div class="wrap"><span>SHIVA STADI 2027 · ROMA</span><span>INFORMAZIONI E RICHIESTA BIGLIETTI</span></div></div>
+<header><div class="wrap head">
+ <a class="brand" href="index.html">SHIVA<span>.</span></a>
+ <button class="menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+ <nav class="nav" id="main-nav" aria-label="Navigazione principale"><a href="index.html">EVENTO</a><a href="#mappa">MAPPA</a><a href="#settori">SETTORI</a><a class="nav-cta" href="#richiesta">RICHIEDI BIGLIETTI</a></nav>
+</div></header>
 <main class="wrap">
- 
- <div class="intro">
-  <h1>Seleziona il tuo settore</h1>
-  <p>Consulta i prezzi indicativi e lo stato informativo dei settori. Per richiedere i biglietti, invia un'email al contatto indicato.</p>
- </div>
- <h2 class="section-title">Mappa dello stadio</h2>
- <div class="map-shell">
-  <p class="map-note">Consulta la mappa ufficiale TicketOne. Se non riesci a usarla, scegli un settore dall'elenco accessibile dei biglietti.</p>
-  <div class="stadium">
-   <iframe class="official-map-frame" src="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" title="Mappa ufficiale dei posti TicketOne per SHIVA allo Stadio Olimpico" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-   <p style="text-align:center;margin:12px 0 0"><a class="map-fallback" href="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" target="_blank" rel="noopener">Apri la mappa ufficiale TicketOne in una nuova scheda ↗</a></p>
+ <div class="breadcrumb"><a href="index.html">Home</a>　›　Biglietti　›　SHIVA · Roma</div>
+ <section class="event-head">
+  <div><div class="event-kicker">Evento · Roma</div><h1>SHIVA — Stadio Olimpico</h1><div class="event-meta">12 luglio 2027 · Ore 21:00 · Roma, Italia</div></div>
+  <div class="event-date"><strong>12 LUG 2027</strong><span>INIZIO INDICATO · 21:00</span></div>
+ </section>
+ <div class="layout">
+  <div class="main-col">
+   <section class="panel" id="mappa">
+    <div class="panel-head"><h2>Scegli il tuo posto</h2><p>Consulta la pianta dello stadio o seleziona una categoria dall'elenco.</p></div>
+    <div class="panel-body">
+     <div class="method-tabs" role="group" aria-label="Modalità di consultazione"><button class="method-tab" id="mapTab" type="button" aria-pressed="true">Scelta in pianta</button><button class="method-tab" id="listTab" type="button" aria-pressed="false">Elenco settori</button></div>
+     <p class="method-copy" id="methodCopy">Apri la mappa interattiva ufficiale TicketOne. La selezione e la disponibilità effettiva sono gestite dal sistema TicketOne, non da questo sito.</p>
+     <div id="mapPanel" style="margin-top:16px">
+      <iframe class="map-frame" src="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" title="Mappa interattiva ufficiale TicketOne — Stadio Olimpico, SHIVA" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="map-fallback" href="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" target="_blank" rel="noopener noreferrer">Apri la mappa TicketOne in una nuova scheda ↗</a>
+      <div class="map-warning">Se la mappa non si carica all'interno della pagina, aprila direttamente su TicketOne. La mappa esterna può avere funzioni e disponibilità diverse da quelle mostrate qui.</div>
+     </div>
+     <div id="listPanel" hidden style="margin-top:16px">
+      <div class="ticket-list" id="ticketList"></div>
+      <p class="method-copy">I prezzi sono indicativi e devono essere confermati via email. Tutti i settori risultano <strong>da confermare</strong>.</p>
+     </div>
+    </div>
+   </section>
+   <section class="panel" id="settori">
+    <div class="panel-head"><h2>Settori e prezzi</h2><p>Seleziona una categoria per preparare una richiesta manuale.</p></div>
+    <div class="panel-body"><div class="ticket-list" id="ticketListAll"></div></div>
+   </section>
+   <div class="notice"><strong>Nota importante:</strong> questo sito non è collegato al sistema di inventario TicketOne. Non mostra disponibilità in tempo reale e non completa pagamenti. Il prezzo finale, la disponibilità e le modalità di acquisto devono essere confermati prima di qualsiasi pagamento.</div>
   </div>
-  <div class="map-legend"><span><i class="dot"></i>Seleziona un settore</span><span><i class="dot red"></i>Settore selezionato</span></div>
-  <p class="disclaimer">La mappa interattiva ufficiale TicketOne potrebbe non essere completamente accessibile con tecnologie assistive o non caricarsi su alcuni dispositivi. In alternativa, usa l’elenco dei settori qui sotto: ogni settore è selezionabile anche da tastiera. La disponibilità sul nostro sito non è aggiornata in tempo reale.</p>
+  <aside class="summary" id="richiesta">
+   <section class="panel">
+    <div class="panel-head"><h2>La tua richiesta</h2><p>Riepilogo dei biglietti selezionati</p></div>
+    <div class="panel-body">
+     <div class="summary-event"><strong>SHIVA — STADIO OLIMPICO</strong><br>12 luglio 2027 · ore 21:00</div>
+     <div id="selection" aria-live="polite"><p class="empty">Seleziona un settore dall'elenco per iniziare.</p></div>
+     <div class="form-row"><label for="customer">Nome e cognome</label><input id="customer" type="text" autocomplete="name" placeholder="Il tuo nome"></div>
+     <div class="form-row"><label for="quantity">Quantità</label><select id="quantity"><option value="1">1 biglietto</option><option value="2">2 biglietti</option><option value="3">3 biglietti</option><option value="4">4 biglietti</option><option value="5">5 biglietti</option><option value="6">6 biglietti</option></select></div>
+     <div class="total"><span>Totale indicativo</span><strong id="total">—</strong></div>
+     <a class="order-btn" id="emailBtn" href="mailto:shivaromaufficiale@gmail.com">CONTATTA VIA EMAIL</a>
+     <p class="fineprint">Il pulsante prepara un'email, non effettua un ordine né una prenotazione. L'indirizzo email riportato è il contatto inserito per questa pagina; verifica sempre il destinatario prima di inviare dati o pagare.</p>
+    </div>
+   </section>
+  </aside>
  </div>
-
- <h2 class="section-title">Settori e prezzi</h2>
- <div class="grid" id="tickets"></div>
- <div class="details" id="details" aria-live="polite">
-  <h3>Seleziona un settore</h3>
-  <p class="muted">Il prezzo e lo stato del settore compariranno qui.</p>
- </div>
- <h2 class="section-title">Richiedi i tuoi biglietti</h2>
- <div class="details">
-  <p class="muted">Seleziona un settore, indica la quantità e prepara la tua richiesta via email.</p>
-  <div class="order-grid">
-   <div><label for="customer">Nome e cognome</label><input id="customer" placeholder="Il tuo nome"></div>
-   <div><label for="quantity">Numero di biglietti</label><select id="quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-  </div>
-  <div class="total" id="total">Totale indicativo: —</div>
-  <a class="cta" id="emailBtn" href="mailto:shivaromaufficiale@gmail.com">RICHIEDI BIGLIETTI VIA EMAIL</a>
-  <p class="disclaimer">L'invio dell'email è una richiesta, non una prenotazione o una conferma d'acquisto. La disponibilità e il prezzo finale devono essere confermati via email prima di qualsiasi pagamento. Non effettuare pagamenti finché non hai ricevuto istruzioni verificate dal contatto ufficiale.</p>
- </div>
- <p class="disclaimer">Prezzi riportati sulla base delle informazioni ricevute; disponibilità non collegata in tempo reale a TicketOne. Stato iniziale di tutti i settori: <b>Da confermare</b>.</p>
- <p><a href="https://www.ticketone.it/component/seatmap/?evid=22523867&amp;seatmapMode=primaryOnly" target="_blank" rel="noopener" style="color:#e5c77e">Apri la mappa ufficiale TicketOne ↗</a></p>
 </main>
-<footer>SHIVA STADI 2027 · ROMA · 12 LUGLIO 2027</footer>
+<footer><div class="wrap footer-inner"><div><div class="footer-brand">SHIVA<span>.</span></div><div>SHIVA STADI 2027 · ROMA</div></div><div>12 LUGLIO 2027 · STADIO OLIMPICO<br><a href="index.html">Torna alla pagina evento</a></div></div></footer>
 <script>
-const tickets = [
- {name:"Ottavo Settore – Visibilità Limitata",price:45},
- {name:"Settimo Settore",price:49},
- {name:"Sesto Settore",price:55},
- {name:"Quinto Settore",price:59},
- {name:"Quarto Settore",price:65},
- {name:"Terzo Settore",price:69},
- {name:"Prato",price:69},
- {name:"Secondo Settore",price:75},
- {name:"Prato Gold",price:89},
- {name:"Primo Settore",price:92},
- {name:"Tribuna Stampa – Posti con Banco",price:92},
- {name:"Early Entry Prato Gold",price:145},
- {name:"Early Entry Platinum – Prato Gold",price:175}
+const ticketData=[
+{name:"Ottavo Settore – Visibilità Limitata",price:45},
+{name:"Settimo Settore",price:49},
+{name:"Sesto Settore",price:55},
+{name:"Quinto Settore",price:59},
+{name:"Quarto Settore",price:65},
+{name:"Terzo Settore",price:69},
+{name:"Prato",price:69},
+{name:"Secondo Settore",price:75},
+{name:"Prato Gold",price:89},
+{name:"Primo Settore",price:92},
+{name:"Tribuna Stampa – Posti con Banco",price:92},
+{name:"Early Entry Prato Gold",price:145},
+{name:"Early Entry Platinum – Prato Gold",price:175}
 ];
-let selected = null;
-const money = n => new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
-const list = document.getElementById("tickets");
-const details = document.getElementById("details");
-const quantity = document.getElementById("quantity");
-const total = document.getElementById("total");
-const emailBtn = document.getElementById("emailBtn");
-function choose(name){
- selected = tickets.find(t=>t.name===name);
- document.querySelectorAll(".ticket,.sector").forEach(el=>{const active=el.dataset.sector===name || el.dataset.name===name;el.classList.toggle("active",active);if(el.classList.contains("ticket"))el.setAttribute("aria-pressed",String(active));});
- details.innerHTML = `<h3>${selected.name}</h3><div class="price">${money(selected.price)}</div><p class="status">Disponibilità: DA CONFERMARE</p><p class="muted">Prezzo indicativo per biglietto. La disponibilità e il prezzo finale devono essere confermati via email.</p>`;
- update();
-}
-tickets.forEach(t=>{
- const b=document.createElement("button");b.type="button";b.className="ticket";b.dataset.name=t.name;
- b.setAttribute("aria-label",`${t.name}, ${money(t.price)} per biglietto. Disponibilità da confermare`);b.setAttribute("aria-pressed","false");b.innerHTML=`<strong>${t.name}</strong><span class="price">${money(t.price)}</span><span class="status">● Da confermare</span>`;
- b.addEventListener("click",()=>choose(t.name));list.appendChild(b);
-});
-document.querySelectorAll(".sector").forEach(s=>s.addEventListener("click",()=>choose(s.dataset.sector)));
-function update(){
- if(!selected){total.textContent="Totale indicativo: —";return}
- const qty=Number(quantity.value), sum=selected.price*qty;
- total.textContent=`Totale indicativo: ${money(sum)}`;
- const name=document.getElementById("customer").value.trim()||"[Nome e cognome]";
- const subject=`Richiesta biglietti SHIVA STADI 2027 - ${selected.name}`;
- const body=`Buongiorno,\n\nvorrei richiedere informazioni e disponibilità per i seguenti biglietti:\n\nNome e cognome: ${name}\nEvento: SHIVA STADI 2027 - Roma, Stadio Olimpico - 12 luglio 2027\nSettore: ${selected.name}\nQuantità: ${qty}\nPrezzo indicativo unitario: ${money(selected.price)}\nTotale indicativo: ${money(sum)}\n\nVi chiedo gentilmente di confermare disponibilità, prezzo finale e modalità ufficiali per procedere.\n\nGrazie.`;
- emailBtn.href=`mailto:shivaromaufficiale@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-quantity.addEventListener("change",update);
-document.getElementById("customer").addEventListener("input",update);
+let selected=null;
+const euro=n=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(n);
+function cardFor(t){const b=document.createElement("button");b.type="button";b.className="ticket-card";b.dataset.name=t.name;b.setAttribute("aria-pressed","false");b.innerHTML='<span class="ticket-name"></span><span class="ticket-bottom"><span class="price"></span><span class="status">DA CONFERMARE</span></span>';b.querySelector(".ticket-name").textContent=t.name;b.querySelector(".price").textContent=euro(t.price);b.addEventListener("click",()=>choose(t.name));return b;}
+function choose(name){selected=ticketData.find(t=>t.name===name);document.querySelectorAll(".ticket-card").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.name===name)));const selection=document.getElementById("selection");selection.innerHTML="";const n=document.createElement("div");n.className="selected-name";n.textContent=selected.name;const p=document.createElement("div");p.className="selected-price";p.textContent=euro(selected.price);const s=document.createElement("div");s.className="fineprint";s.textContent="Prezzo indicativo per biglietto · disponibilità da confermare";selection.append(n,p,s);update();}
+document.getElementById("ticketList").append(...ticketData.map(cardFor));
+document.getElementById("ticketListAll").append(...ticketData.map(cardFor));
+const quantity=document.getElementById("quantity"),customer=document.getElementById("customer"),total=document.getElementById("total"),emailBtn=document.getElementById("emailBtn");
+function update(){if(!selected){total.textContent="—";emailBtn.href="mailto:shivaromaufficiale@gmail.com";return;}const qty=Number(quantity.value),sum=qty*selected.price;total.textContent=euro(sum);const name=customer.value.trim()||"[Nome e cognome]";const subject="Richiesta biglietti SHIVA STADI 2027 - "+selected.name;const body="Buongiorno,\\n\\nvorrei ricevere informazioni sulla disponibilità dei seguenti biglietti.\\n\\nNome e cognome: "+name+"\\nEvento: SHIVA — Stadio Olimpico, Roma, 12 luglio 2027\\nSettore: "+selected.name+"\\nQuantità: "+qty+"\\nPrezzo indicativo unitario: "+euro(selected.price)+"\\nTotale indicativo: "+euro(sum)+"\\n\\nVi chiedo gentilmente di confermare disponibilità, prezzo finale e modalità ufficiali per procedere.\\n\\nGrazie.";emailBtn.href="mailto:shivaromaufficiale@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);}
+quantity.addEventListener("change",update);customer.addEventListener("input",update);
+const mapTab=document.getElementById("mapTab"),listTab=document.getElementById("listTab"),mapPanel=document.getElementById("mapPanel"),listPanel=document.getElementById("listPanel"),methodCopy=document.getElementById("methodCopy");
+function setMode(mode){const isMap=mode==="map";mapTab.setAttribute("aria-pressed",String(isMap));listTab.setAttribute("aria-pressed",String(!isMap));mapPanel.hidden=!isMap;listPanel.hidden=isMap;methodCopy.textContent=isMap?"Apri la mappa interattiva ufficiale TicketOne. La selezione e la disponibilità effettiva sono gestite dal sistema TicketOne, non da questo sito.":"Scegli una categoria dall'elenco accessibile. I prezzi sono indicativi e la disponibilità deve essere confermata via email.";}
+mapTab.addEventListener("click",()=>setMode("map"));listTab.addEventListener("click",()=>setMode("list"));
+const menuButton=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");menuButton.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Chiudi il menu":"Apri il menu");menuButton.textContent=open?"×":"☰";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");menuButton.textContent="☰";}));
 update();
 </script>
 </body>
