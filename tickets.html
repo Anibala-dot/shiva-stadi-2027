@@ -49,22 +49,16 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 <section class="panel" id="settori"><div class="panel-head"><h2>Scegli il settore sulla pianta</h2><p>Seleziona una delle aree dello stadio o una categoria nell’elenco per preparare la richiesta.</p></div><div class="panel-body"><div class="toolbar"><strong>Seleziona il tuo settore</strong><span>Prezzi indicativi · EUR</span></div>
 <div class="seatmap-shell">
  <div class="map-top"><strong>Pianta interattiva dello stadio</strong><span>Tocca un settore per selezionarlo</span></div>
- <svg class="seatmap" id="seatmap" viewBox="0 0 900 560" role="group" aria-label="Pianta interattiva dello Stadio Olimpico con tribune, curve e settori distinti">
- <defs><pattern id="trackLines" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#d8dfe5" stroke-width="2"/></pattern></defs>
- <path d="M170 25 H730 Q875 25 875 280 Q875 535 730 535 H170 Q25 535 25 280 Q25 25 170 25Z" fill="#d6dee6" stroke="#aebbc7" stroke-width="3"/>
- <path d="M190 130 H710 Q765 130 765 280 Q765 430 710 430 H190 Q135 430 135 280 Q135 130 190 130Z" fill="url(#trackLines)" stroke="#b7c2cd" stroke-width="3"/>
- <path d="M250 195 H650 V365 H250Z" class="map-field"/>
- <path d="M265 210 H635 V350 H265Z" class="map-pitch-line"/>
- <line x1="450" y1="210" x2="450" y2="350" class="map-pitch-line"/><circle cx="450" cy="280" r="35" class="map-pitch-line"/>
- <rect x="265" y="245" width="38" height="70" class="map-pitch-line"/><rect x="597" y="245" width="38" height="70" class="map-pitch-line"/>
+ <svg class="seatmap" id="seatmap" viewBox="0 0 1000 690" role="group" aria-label="Pianta illustrata interattiva dello Stadio Olimpico con settori colorati e palco centrale">
+ <rect x="5" y="5" width="990" height="680" rx="8" fill="#fff"/>
+ <g fill="#e8e9eb" stroke="#c9cdd1" stroke-width="2"><path d="M125 175 Q180 55 330 42 L670 42 Q820 55 875 175 L925 290 Q945 365 900 440 L820 555 Q740 625 620 630 L380 630 Q260 625 180 555 L100 440 Q55 365 75 290Z"/><path d="M180 190 Q220 105 340 95 L660 95 Q780 105 820 190 L865 295 Q880 350 845 415 L770 520 Q700 575 610 580 L390 580 Q300 575 230 520 L155 415 Q120 350 135 295Z" fill="#fff"/></g>
+ <g fill="#d5d7da" stroke="#fff" stroke-width="5"><path d="M205 165 Q245 100 345 95 L655 95 Q755 100 795 165 L760 205 Q730 165 650 160 L350 160 Q270 165 240 205Z"/><path d="M240 500 Q270 540 350 545 L650 545 Q730 540 760 500 L795 540 Q755 600 655 605 L345 605 Q245 600 205 540Z"/><path d="M130 225 Q95 320 145 430 L205 465 L235 425 Q190 350 205 270 L175 215Z"/><path d="M870 225 Q905 320 855 430 L795 465 L765 425 Q810 350 795 270 L825 215Z"/></g>
+ <rect x="280" y="225" width="440" height="250" fill="#fff" stroke="#c7cbd0" stroke-width="1.5"/>
+ <g fill="#fff000" stroke="#fff" stroke-width="3"><rect x="360" y="285" width="135" height="105"/><rect x="505" y="285" width="135" height="105"/></g>
+ <rect x="360" y="395" width="280" height="35" fill="#ef65cf" stroke="#fff" stroke-width="3"/><rect x="360" y="438" width="280" height="70" fill="#fff" stroke="#c7cbd0" stroke-width="2"/>
+ <g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" fill="#171717"><text x="427" y="345" font-size="17">Prato</text><text x="572" y="345" font-size="17">Prato</text><text x="500" y="418" font-size="17">PRATO GOLD</text><text x="500" y="480" font-size="30">PALCO</text></g>
  <g id="map-zones"></g>
- <text x="450" y="281" class="map-field-label">CAMPO</text><text x="450" y="299" class="map-field-label">DA GIOCO</text>
- <text x="450" y="18" class="map-label">TRIBUNA MONTE MARIO</text>
- <text x="450" y="553" class="map-label">TRIBUNA TEVERE</text>
- <text x="20" y="280" class="map-label" transform="rotate(-90 20 280)">CURVA SUD</text>
- <text x="880" y="280" class="map-label" transform="rotate(90 880 280)">CURVA NORD</text>
- <text x="145" y="82" class="map-label">DISTINTI SUD OVEST</text><text x="755" y="82" class="map-label">DISTINTI NORD OVEST</text>
- <text x="145" y="490" class="map-label">DISTINTI SUD EST</text><text x="755" y="490" class="map-label">DISTINTI NORD EST</text>
+ <g fill="#555" font-family="Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle"><text x="500" y="28">TRIBUNA MONTE MARIO</text><text x="500" y="660">TRIBUNA TEVERE</text><text x="55" y="350" transform="rotate(-90 55 350)">DISTINTI SUD / CURVA SUD</text><text x="945" y="350" transform="rotate(90 945 350)">CURVA NORD / DISTINTI NORD</text></g>
  </svg>
  <div class="map-key"><span><i class="map-dot" style="background:#0756a5"></i>Settori numerati</span><span><i class="map-dot" style="background:#168b82"></i>Prato / Prato Gold</span><span><i class="map-dot" style="background:#a66b24"></i>Pacchetti Early Entry</span></div>
  <p class="map-hint">Pianta organizzata secondo la struttura reale dello Stadio Olimpico: Tribuna Monte Mario e Tribuna Tevere sui lati lunghi, Curve alle estremità e quattro settori Distinti agli angoli. I settori commerciali sono indicativi e non rappresentano posti numerati o disponibilità ufficiali. Prezzi e disponibilità devono essere confermati via email.</p>
@@ -82,30 +76,30 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 </main>
 <footer><div class="wrap foot"><div><strong>SHIVA LIVE</strong><div>12 LUGLIO 2027 · ROMA</div></div><div><a href="index.html">Torna agli eventi</a>　·　<a href="#settori">Settori e prezzi</a></div></div></footer>
 <script>
-const data=[["Ottavo Settore – Visibilità Limitata",45],["Settimo Settore",49],["Sesto Settore",55],["Quinto Settore",59],["Quarto Settore",65],["Terzo Settore",69],["Prato",69],["Secondo Settore",75],["Prato Gold",89],["Primo Settore",92],["Tribuna Stampa – Posti con Banco",92],["Early Entry Prato Gold",145],["Early Entry Platinum – Prato Gold",175]];
+const data=[["Prato Gold",89],["Lawn",69],["First Sector",92],["Second Sector",75],["Third Sector",69],["Fourth Sector",65],["Fifth Sector",59],["Sixth Sector",55]];
 let chosen=null;const money=v=>new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(v);
 const list=document.getElementById("tickets");
 data.forEach(([name,price])=>{const btn=document.createElement("button");btn.type="button";btn.className="ticket";btn.dataset.name=name;btn.setAttribute("aria-pressed","false");const label=document.createElement("span");label.className="ticket-name";label.textContent=name;const status=document.createElement("span");status.className="ticket-status";status.textContent="Da confermare";const cost=document.createElement("span");cost.className="ticket-price";cost.textContent=money(price);btn.append(label,status,cost);btn.addEventListener("click",()=>select(name,price,btn));list.append(btn)});
 function select(name,price,button){chosen={name,price};document.querySelectorAll(".ticket,.map-zone").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.name===name)));const box=document.getElementById("selected");box.innerHTML="";const item=document.createElement("div");item.className="chosen";const n=document.createElement("strong");n.textContent=name;const p=document.createElement("span");p.textContent=money(price)+" / biglietto";item.append(n,p);box.append(item);update();document.getElementById("richiesta").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}
 
-/* Selectable stand blocks arranged as the real Olimpico layout: two long stands, two ends and four corner Distinti. */
+/* Coloured, selectable vector sectors based on the supplied TicketOne reference. */
 const mapRoot=document.getElementById("map-zones");
-const colors=["#0756a5","#176bb2","#287dbb","#398fc1","#168b82","#229b8c","#a66b24","#89551d"];
-function addMapZone(name,price,path,color,x,y,label){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","map-zone");g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",name+", "+money(price));g.setAttribute("aria-pressed","false");g.dataset.name=name;const shape=document.createElementNS("http://www.w3.org/2000/svg","path");shape.setAttribute("d",path);shape.setAttribute("fill",color);const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x);t.setAttribute("y",y);const title=document.createElementNS("http://www.w3.org/2000/svg","tspan");title.textContent=label;t.append(title);const cost=document.createElementNS("http://www.w3.org/2000/svg","tspan");cost.setAttribute("class","price");cost.setAttribute("x",x);cost.setAttribute("dy","16");cost.textContent=money(price);t.append(cost);g.append(shape,t);g.addEventListener("click",()=>select(name,price,g));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(name,price,g)}});mapRoot.append(g)}
-/* Long-side grandstands */
-addMapZone("Primo Settore",92,"M 205 38 H 695 Q 730 38 745 72 L 725 122 Q 705 105 680 105 H 220 Q 195 105 175 122 L 155 72 Q 170 38 205 38Z",colors[0],450,69,"MONTE MARIO · PRIMO");
-addMapZone("Secondo Settore",75,"M 205 458 H 695 Q 730 458 745 488 L 725 525 Q 705 510 680 510 H 220 Q 195 510 175 525 L 155 488 Q 170 458 205 458Z",colors[1],450,490,"TEVERE · SECONDO");
-/* Curved ends */
-addMapZone("Terzo Settore",69,"M 42 175 Q 68 132 118 125 L 155 155 Q 125 205 125 280 Q 125 355 155 405 L 118 435 Q 68 428 42 385 Q 12 330 12 280 Q 12 230 42 175Z",colors[2],74,275,"CURVA SUD");
-addMapZone("Quarto Settore",65,"M 858 175 Q 832 132 782 125 L 745 155 Q 775 205 775 280 Q 775 355 745 405 L 782 435 Q 832 428 858 385 Q 888 330 888 280 Q 888 230 858 175Z",colors[3],826,275,"CURVA NORD");
-/* Four corner Distinti blocks */
-addMapZone("Quinto Settore",59,"M 125 42 Q 160 25 205 38 L 175 122 Q 145 130 118 155 L 78 120 Q 92 72 125 42Z",colors[4],145,88,"DISTINTI SUD OVEST");
-addMapZone("Sesto Settore",55,"M 695 38 Q 740 25 775 42 Q 808 72 822 120 L 782 155 Q 755 130 725 122 L 695 38Z",colors[5],755,88,"DISTINTI NORD OVEST");
-addMapZone("Settimo Settore",49,"M 118 405 Q 145 430 175 438 L 205 522 Q 160 535 125 518 Q 92 488 78 440 L 118 405Z",colors[6],145,476,"DISTINTI SUD EST");
-addMapZone("Ottavo Settore – Visibilità Limitata",45,"M 725 438 Q 755 430 782 405 L 822 440 Q 808 488 775 518 Q 740 535 695 522 L 725 438Z",colors[7],755,476,"DISTINTI NORD EST");
-/* Standing floor areas sit inside the running track. Early Entry is a package, not a separate physical pen. */
-addMapZone("Prato Gold",89,"M 305 218 H 595 V 270 H 305Z","#168b82",450,240,"PRATO GOLD");
-addMapZone("Prato",69,"M 305 290 H 595 V 342 H 305Z","#229b8c",450,311,"PRATO");
+function addMapZone(name,price,path,color,x,y,label){
+ const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+ g.setAttribute("class","map-zone");g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",name+", "+money(price));g.setAttribute("aria-pressed","false");g.dataset.name=name;
+ const shape=document.createElementNS("http://www.w3.org/2000/svg","path");shape.setAttribute("d",path);shape.setAttribute("fill",color);
+ const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",x);t.setAttribute("y",y);t.textContent=label;
+ g.append(shape,t);g.addEventListener("click",()=>select(name,price,g));g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();select(name,price,g)}});mapRoot.append(g);
+}
+addMapZone("First Sector",92,"M345 95 Q425 75 500 78 Q575 75 655 95 L640 155 Q570 140 500 142 Q430 140 360 155Z","#11a9dc",500,120,"FIRST SECTOR");
+addMapZone("Second Sector",75,"M240 165 Q270 155 360 155 L350 220 Q285 220 260 245 L205 215Z","#a20d5a",290,190,"SECOND");
+addMapZone("Third Sector",69,"M205 215 Q235 235 260 245 L235 425 Q205 445 175 430 Q135 350 155 275Z","#ec0060",195,330,"THIRD");
+addMapZone("Fourth Sector",65,"M795 215 Q765 235 740 245 L765 425 Q795 445 825 430 Q865 350 845 275Z","#3028ed",805,330,"FOURTH");
+addMapZone("Fifth Sector",59,"M790 165 Q820 190 845 275 L825 300 L765 265 Q760 220 740 205 L755 155Z","#ff970e",805,235,"FIFTH");
+addMapZone("Sixth Sector",55,"M210 165 Q180 190 155 275 L175 300 L235 265 Q240 220 260 205 L245 155Z","#c39af4",195,235,"SIXTH");
+addMapZone("Lawn",69,"M360 285 H495 V390 H360Z","#fff000",427,345,"LAWN");
+addMapZone("Lawn",69,"M505 285 H640 V390 H505Z","#fff000",572,345,"LAWN");
+addMapZone("Prato Gold",89,"M360 395 H640 V430 H360Z","#ef65cf",500,418,"PRATO GOLD");
 const quantity=document.getElementById("quantity"),customer=document.getElementById("customer"),total=document.getElementById("total"),email=document.getElementById("email");
 function update(){if(!chosen){total.textContent="—";return}const qty=Number(quantity.value),sum=qty*chosen.price;total.textContent=money(sum);const subject="Richiesta biglietti SHIVA - "+chosen.name;const body="Buongiorno,\n\nvorrei ricevere informazioni sulla disponibilità dei biglietti.\n\nNome e cognome: "+(customer.value.trim()||"[Nome e cognome]")+"\nEvento: SHIVA — Stadio Olimpico, Roma, 12 luglio 2027\nSettore: "+chosen.name+"\nQuantità: "+qty+"\nPrezzo indicativo unitario: "+money(chosen.price)+"\nTotale indicativo: "+money(sum)+"\n\nChiedo gentilmente conferma della disponibilità, del prezzo finale e delle modalità ufficiali per procedere.\n\nGrazie.";email.href="mailto:shivaromaufficiale@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
 quantity.addEventListener("change",update);customer.addEventListener("input",update);
