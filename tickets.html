@@ -29,7 +29,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 .map-zone text{font:700 14px Arial,sans-serif;fill:#fff;pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:#24384c;stroke-width:2px;stroke-linejoin:round}
 .map-zone .price{font-size:11px}
 .map-field{fill:#6d9d78;stroke:#fff;stroke-width:3}.map-pitch-line{fill:none;stroke:#eaf4e8;stroke-width:2;opacity:.9}
-.map-label{font:700 12px Arial,sans-serif;fill:#4d5b68;text-anchor:middle}
+.map-label{font:700 12px Arial,sans-serif;fill:#4d5b68;text-anchor:middle}.map-field-label{font:700 12px Arial,sans-serif;fill:#fff;text-anchor:middle}.map-stage-label{font:700 10px Arial,sans-serif;fill:#fff;text-anchor:middle}
 .map-stand{fill:#d8e0e8;stroke:#b9c5d0;stroke-width:2}
 .map-key{display:flex;flex-wrap:wrap;gap:12px 18px;padding:10px 4px 0;font-size:11px;color:#5d6874}
 .map-key span{display:inline-flex;align-items:center;gap:6px}.map-dot{width:10px;height:10px;border-radius:2px;display:inline-block}
@@ -46,29 +46,30 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 <section class="event-head"><div><small>Concerto · Roma</small><h1>SHIVA — Stadio Olimpico</h1><p>12 luglio 2027 · Ore 21:00 · Roma, Italia</p></div><div class="event-date"><strong>12 LUGLIO 2027</strong><span>INIZIO INDICATO · 21:00</span></div></section>
 <div class="layout">
 <div>
-<section class="panel" id="settori"><div class="panel-head"><h2>Biglietti disponibili per categoria</h2><p>Seleziona un settore per visualizzare il riepilogo della richiesta.</p></div><div class="panel-body"><div class="toolbar"><strong>Seleziona il tuo settore</strong><span>Prezzi indicativi · EUR</span></div>
+<section class="panel" id="settori"><div class="panel-head"><h2>Scegli il settore sulla pianta</h2><p>Tocca una zona della pianta oppure scegli una categoria dall’elenco.</p></div><div class="panel-body"><div class="toolbar"><strong>Seleziona il tuo settore</strong><span>Prezzi indicativi · EUR</span></div>
 <div class="seatmap-shell">
  <div class="map-top"><strong>Pianta interattiva dello stadio</strong><span>Tocca un settore per selezionarlo</span></div>
- <svg class="seatmap" id="seatmap" viewBox="0 0 900 560" role="group" aria-label="Pianta schematica interattiva dello Stadio Olimpico">
-  <ellipse cx="450" cy="280" rx="425" ry="258" fill="#e1e7ed" stroke="#aebbc7" stroke-width="3"/>
-  <ellipse cx="450" cy="280" rx="402" ry="238" class="map-stand"/>
-  <ellipse cx="450" cy="280" rx="272" ry="150" fill="#f7f9fb" stroke="#aebbc7" stroke-width="3"/>
-  <rect x="285" y="205" width="330" height="150" rx="7" class="map-field"/>
-  <rect x="300" y="218" width="300" height="124" class="map-pitch-line"/>
+ <svg class="seatmap" id="seatmap" viewBox="0 0 900 560" role="group" aria-label="Pianta interattiva indicativa dello Stadio Olimpico di Roma">
+  <ellipse cx="450" cy="280" rx="425" ry="258" fill="#dfe5eb" stroke="#aebbc7" stroke-width="3"/>
+  <ellipse cx="450" cy="280" rx="405" ry="238" fill="#cbd5df" stroke="#aebbc7" stroke-width="2"/>
+  <ellipse cx="450" cy="280" rx="286" ry="158" fill="#f7f9fb" stroke="#aebbc7" stroke-width="3"/>
+  <rect x="290" y="205" width="320" height="150" rx="5" class="map-field"/>
+  <rect x="304" y="218" width="292" height="124" class="map-pitch-line"/>
   <line x1="450" y1="218" x2="450" y2="342" class="map-pitch-line"/>
-  <circle cx="450" cy="280" r="38" class="map-pitch-line"/>
-  <rect x="300" y="250" width="35" height="60" class="map-pitch-line"/>
-  <rect x="565" y="250" width="35" height="60" class="map-pitch-line"/>
-  <text x="450" y="276" class="map-label" fill="#fff">CAMPO</text>
-  <text x="450" y="294" class="map-label" fill="#fff">DA GIOCO</text>
+  <circle cx="450" cy="280" r="37" class="map-pitch-line"/>
+  <rect x="304" y="250" width="34" height="60" class="map-pitch-line"/>
+  <rect x="562" y="250" width="34" height="60" class="map-pitch-line"/>
+  <rect x="290" y="245" width="65" height="70" rx="3" fill="#303a46" stroke="#fff" stroke-width="2"/>
+  <text x="322" y="275" class="map-stage-label">PALCO</text><text x="322" y="291" class="map-stage-label">STAGE</text>
+  <text x="486" y="276" class="map-field-label">CAMPO</text><text x="486" y="294" class="map-field-label">DA GIOCO</text>
   <g id="map-zones"></g>
-  <text x="450" y="27" class="map-label">TRIBUNA NORD</text>
-  <text x="450" y="545" class="map-label">TRIBUNA SUD</text>
-  <text x="55" y="284" class="map-label" transform="rotate(-90 55 284)">TRIBUNA OVEST</text>
-  <text x="845" y="284" class="map-label" transform="rotate(90 845 284)">TRIBUNA EST</text>
+  <text x="450" y="25" class="map-label">TRIBUNA MONTE MARIO</text><text x="450" y="545" class="map-label">TRIBUNA TEVERE</text>
+  <text x="48" y="280" class="map-label" transform="rotate(-90 48 280)">CURVA SUD</text><text x="852" y="280" class="map-label" transform="rotate(90 852 280)">CURVA NORD</text>
+  <text x="185" y="92" class="map-label">DISTINTI SUD-OVEST</text><text x="715" y="92" class="map-label">DISTINTI NORD-OVEST</text>
+  <text x="185" y="475" class="map-label">DISTINTI SUD-EST</text><text x="715" y="475" class="map-label">DISTINTI NORD-EST</text>
  </svg>
  <div class="map-key"><span><i class="map-dot" style="background:#0756a5"></i>Settori numerati</span><span><i class="map-dot" style="background:#168b82"></i>Prato / Prato Gold</span><span><i class="map-dot" style="background:#a66b24"></i>Pacchetti Early Entry</span></div>
- <p class="map-hint">La pianta è indicativa e serve a confrontare le aree. La posizione esatta dei posti e la disponibilità devono essere confermate via email.</p>
+ <p class="map-hint">Schema ispirato alla disposizione reale dello Stadio Olimpico: palco sul lato corto, prato al centro e settori distribuiti intorno all’anello. Le categorie e le aree colorate sono indicative, non una mappa ufficiale dei posti numerati. Prezzi e disponibilità devono essere confermati via email.</p>
 </div>
 <div class="ticket-list" id="tickets"></div></div></section>
 <div class="note" id="note"><strong>Informazioni importanti:</strong> le disponibilità non sono aggiornate in tempo reale. Tutti i settori sono da confermare. Il prezzo finale e le modalità di acquisto saranno comunicati via email. Questo sito non effettua pagamenti né conferma prenotazioni.</div>
@@ -89,22 +90,20 @@ const list=document.getElementById("tickets");
 data.forEach(([name,price])=>{const btn=document.createElement("button");btn.type="button";btn.className="ticket";btn.dataset.name=name;btn.setAttribute("aria-pressed","false");const label=document.createElement("span");label.className="ticket-name";label.textContent=name;const status=document.createElement("span");status.className="ticket-status";status.textContent="Da confermare";const cost=document.createElement("span");cost.className="ticket-price";cost.textContent=money(price);btn.append(label,status,cost);btn.addEventListener("click",()=>select(name,price,btn));list.append(btn)});
 function select(name,price,button){chosen={name,price};document.querySelectorAll(".ticket,.map-zone").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.name===name)));const box=document.getElementById("selected");box.innerHTML="";const item=document.createElement("div");item.className="chosen";const n=document.createElement("strong");n.textContent=name;const p=document.createElement("span");p.textContent=money(price)+" / biglietto";item.append(n,p);box.append(item);update();document.getElementById("richiesta").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}
 
-/* Generate selectable schematic stand sectors and field zones. */
+/* Interactive top-down stadium bowl: ticket sectors, field categories and press stand. */
 const mapRoot=document.getElementById("map-zones");
 const colors=["#0756a5","#176bb2","#287dbb","#398fc1","#4c9fc5","#287a9a","#176b8d","#07577e"];
 function point(rx,ry,a){const r=a*Math.PI/180;return [450+rx*Math.cos(r),280+ry*Math.sin(r)]}
-function ringPath(a0,a1){const p1=point(400,238,a0),p2=point(400,238,a1),p3=point(272,150,a1),p4=point(272,150,a0);const large=a1-a0>180?1:0;return "M "+p1.join(" ")+" A 400 238 0 "+large+" 1 "+p2.join(" ")+" L "+p3.join(" ")+" A 272 150 0 "+large+" 0 "+p4.join(" ")+" Z"}
-function addMapZone(name,price,path,color,labelX,labelY,sub){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","map-zone");g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",name+", "+money(price));g.setAttribute("aria-pressed","false");g.dataset.name=name;const shape=document.createElementNS("http://www.w3.org/2000/svg","path");shape.setAttribute("d",path);shape.setAttribute("fill",color);const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",labelX);t.setAttribute("y",labelY);const title=document.createElementNS("http://www.w3.org/2000/svg","tspan");title.textContent=labelX<0?"":sub?sub:name.replace(" Settore","");t.append(title);const cost=document.createElementNS("http://www.w3.org/2000/svg","tspan");cost.setAttribute("class","price");cost.setAttribute("x",labelX);cost.setAttribute("dy","17");cost.textContent=money(price);t.append(cost);g.append(shape,t);g.addEventListener("click",()=>select(name,price,g));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(name,price,g)}});mapRoot.append(g)}
+function ringPath(a0,a1){const p1=point(405,238,a0),p2=point(405,238,a1),p3=point(286,158,a1),p4=point(286,158,a0);const large=a1-a0>180?1:0;return "M "+p1.join(" ")+" A 405 238 0 "+large+" 1 "+p2.join(" ")+" L "+p3.join(" ")+" A 286 158 0 "+large+" 0 "+p4.join(" ")+" Z"}
+function addMapZone(name,price,path,color,labelX,labelY,label){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","map-zone");g.setAttribute("role","button");g.setAttribute("tabindex","0");g.setAttribute("aria-label",name+", "+money(price));g.setAttribute("aria-pressed","false");g.dataset.name=name;const shape=document.createElementNS("http://www.w3.org/2000/svg","path");shape.setAttribute("d",path);shape.setAttribute("fill",color);const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("x",labelX);t.setAttribute("y",labelY);const title=document.createElementNS("http://www.w3.org/2000/svg","tspan");title.textContent=label;t.append(title);const cost=document.createElementNS("http://www.w3.org/2000/svg","tspan");cost.setAttribute("class","price");cost.setAttribute("x",labelX);cost.setAttribute("dy","17");cost.textContent=money(price);t.append(cost);g.append(shape,t);g.addEventListener("click",()=>select(name,price,g));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(name,price,g)}});mapRoot.append(g)}
 const stand=[["Primo Settore",92],["Secondo Settore",75],["Terzo Settore",69],["Quarto Settore",65],["Quinto Settore",59],["Sesto Settore",55],["Settimo Settore",49],["Ottavo Settore – Visibilità Limitata",45]];
-const labels=[[450,72],[680,135],[750,280],[680,425],[450,485],[220,425],[150,280],[220,135]];
-stand.forEach((item,i)=>{const start=-112.5+i*45;addMapZone(item[0],item[1],ringPath(start,start+45),colors[i],labels[i][0],labels[i][1],null)});
-function fieldRect(x,y,w,h,fill,name,price,label){const path="M "+x+" "+y+" h "+w+" v "+h+" h "+(-w)+" Z";addMapZone(name,price,path,fill,x+w/2,y+h/2+3,label||name,null)}
-fieldRect(295,220,310,45,"#168b82","Prato Gold",89,"PRATO GOLD");
-fieldRect(295,265,310,43,"#229b8c","Prato",69,"PRATO");
-fieldRect(295,308,155,34,"#a66b24","Early Entry Prato Gold",145,"EARLY ENTRY");
-fieldRect(450,308,155,34,"#89551d","Early Entry Platinum – Prato Gold",175,"PLATINUM");
-fieldRect(395,350,110,16,"#647b91","Tribuna Stampa – Posti con Banco",92,"TRIBUNA STAMPA");
-
+const labels=[[450,72],[675,125],[760,280],[675,430],[450,486],[225,430],[140,280],[225,125]];
+stand.forEach((item,i)=>{const start=-112.5+i*45;addMapZone(item[0],item[1],ringPath(start,start+45),colors[i],labels[i][0],labels[i][1],item[0].replace(" Settore","").replace(" – Visibilità Limitata",""))});
+function fieldZone(name,price,x,y,w,h,color,label){const path="M "+x+" "+y+" h "+w+" v "+h+" h "+(-w)+" Z";addMapZone(name,price,path,color,x+w/2,y+h/2+4,label)}
+fieldZone("Prato Gold",89,360,210,245,42,"#168b82","PRATO GOLD");
+fieldZone("Prato",69,360,308,245,38,"#229b8c","PRATO");
+/* Early Entry is a package attached to Prato Gold, not a separate fenced area. */
+const press=document.createElementNS("http://www.w3.org/2000/svg","g");press.setAttribute("class","map-zone");press.setAttribute("role","button");press.setAttribute("tabindex","0");press.setAttribute("aria-label","Tribuna Stampa – Posti con Banco, €92");press.setAttribute("aria-pressed","false");press.dataset.name="Tribuna Stampa – Posti con Banco";const pressShape=document.createElementNS("http://www.w3.org/2000/svg","path");pressShape.setAttribute("d","M 365 95 Q 450 60 535 95 L 520 135 Q 450 110 380 135 Z");pressShape.setAttribute("fill","#647b91");const pressText=document.createElementNS("http://www.w3.org/2000/svg","text");pressText.setAttribute("x","450");pressText.setAttribute("y","105");pressText.textContent="TRIBUNA STAMPA";press.append(pressShape,pressText);press.addEventListener("click",()=>select("Tribuna Stampa – Posti con Banco",92,press));press.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select("Tribuna Stampa – Posti con Banco",92,press)}});mapRoot.append(press);
 const quantity=document.getElementById("quantity"),customer=document.getElementById("customer"),total=document.getElementById("total"),email=document.getElementById("email");
 function update(){if(!chosen){total.textContent="—";return}const qty=Number(quantity.value),sum=qty*chosen.price;total.textContent=money(sum);const subject="Richiesta biglietti SHIVA - "+chosen.name;const body="Buongiorno,\n\nvorrei ricevere informazioni sulla disponibilità dei biglietti.\n\nNome e cognome: "+(customer.value.trim()||"[Nome e cognome]")+"\nEvento: SHIVA — Stadio Olimpico, Roma, 12 luglio 2027\nSettore: "+chosen.name+"\nQuantità: "+qty+"\nPrezzo indicativo unitario: "+money(chosen.price)+"\nTotale indicativo: "+money(sum)+"\n\nChiedo gentilmente conferma della disponibilità, del prezzo finale e delle modalità ufficiali per procedere.\n\nGrazie.";email.href="mailto:shivaromaufficiale@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body)}
 quantity.addEventListener("change",update);customer.addEventListener("input",update);
