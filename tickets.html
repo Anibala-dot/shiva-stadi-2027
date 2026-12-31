@@ -50,6 +50,18 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 
 
 
+
+/* Venue information and directions */
+.venue-info{margin-top:20px}.venue-info h2{font-size:20px;margin:0 0 14px}
+.venue-card{background:#fff;border:1px solid var(--line);border-radius:5px;margin:0 0 12px;overflow:hidden}
+.venue-card summary{list-style:none;cursor:pointer;padding:17px 19px;font-weight:700;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.venue-card summary::-webkit-details-marker{display:none}.venue-card summary:after{content:"⌄";font-size:23px;color:#e5a900}
+.venue-card[open] summary:after{content:"⌃"}
+.venue-content{padding:0 19px 19px;color:#596574;font-size:14px;line-height:1.7}
+.venue-content p{margin:10px 0}.venue-content h3{font-size:14px;color:#263746;margin:16px 0 4px}
+.venue-address{font-size:15px;color:#263746}.rating-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #edf0f3}.stars{color:#e9ad00;letter-spacing:2px;white-space:nowrap}
+.venue-link{color:var(--blue);font-weight:700}.venue-popular{display:inline-block;background:#f20b69;color:#fff;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700;margin:0 0 10px}
+
 </style>
 </head>
 <body>
@@ -87,6 +99,68 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
 <div class="total"><span>Totale indicativo</span><strong id="total">—</strong></div><a class="send" id="email" href="mailto:shivaromaufficiale@gmail.com">CONTATTA VIA EMAIL</a><p class="fine">Si aprirà la tua app email con una richiesta già preparata. L'invio non costituisce una prenotazione o un pagamento. Verifica il destinatario prima di inviare.</p>
 </div></section></aside>
 </div>
+
+<section class="venue-info" id="venue-info">
+ <h2>Informazioni sullo Stadio Olimpico</h2>
+ <div class="venue-card">
+  <details open>
+   <summary>Stadio Olimpico · Roma</summary>
+   <div class="venue-content">
+    <span class="venue-popular">Evento ad alta richiesta</span>
+    <p class="venue-address"><strong>Indirizzo</strong><br>Viale dello Stadio Olimpico, 1, 00194 Roma (RM), Italia</p>
+    <p><a class="venue-link" href="https://www.google.com/maps/search/?api=1&query=Stadio+Olimpico+Roma" target="_blank" rel="noopener">Apri la posizione in Google Maps ↗</a></p>
+    <h3>Valutazioni della struttura riportate nella pagina informativa</h3>
+    <div class="rating-row"><span>Valutazione complessiva (1.138)</span><span class="stars">★★★★½</span></div>
+    <div class="rating-row"><span>Atmosfera</span><span class="stars">★★★★★</span></div>
+    <div class="rating-row"><span>Servizi igienici</span><span class="stars">★★★½☆</span></div>
+    <div class="rating-row"><span>Servizi</span><span class="stars">★★★★☆</span></div>
+    <div class="rating-row"><span>Acustica e visibilità</span><span class="stars">★★★★½</span></div>
+    <div class="rating-row"><span>Parcheggi</span><span class="stars">★★★½☆</span></div>
+    <p><small>Le valutazioni sono riprodotte dalle schermate di riferimento fornite e non costituiscono una recensione indipendente.</small></p>
+   </div>
+  </details>
+ </div>
+ <div class="venue-card">
+  <details open>
+   <summary>Trasporto pubblico</summary>
+   <div class="venue-content">
+    <h3>In metropolitana e autobus</h3>
+    <p><strong>Linea A — fermata Ottaviano:</strong> proseguire con l'autobus 32 e scendere alla fermata Piazzale della Farnesina.</p>
+    <p><strong>Linea A — fermata Flaminio:</strong> prendere il tram 2 e scendere al capolinea di Piazza Mancini.</p>
+    <h3>In treno</h3>
+    <p><strong>Dalla stazione Termini:</strong> prendere la Metro A in direzione Battistini e scendere a Ottaviano. Da lì, prendere l'autobus 32 e scendere a Piazzale della Farnesina.</p>
+    <p><strong>Dalla stazione Tiburtina:</strong> prendere la Metro B in direzione Laurentina e scendere a Termini. Cambiare con la Metro A in direzione Battistini, scendere a Ottaviano e proseguire con l'autobus 32 fino a Piazzale della Farnesina.</p>
+    <p><strong>Dalla stazione Ostiense:</strong> prendere la Metro B (a Piramide) in direzione Rebibbia e scendere a Termini. Cambiare con la Metro A in direzione Battistini, scendere a Ottaviano e proseguire con l'autobus 32 fino a Piazzale della Farnesina.</p>
+    <h3>In aereo</h3>
+    <p><strong>Aeroporto Leonardo da Vinci — Fiumicino (circa 40 km):</strong> prendere un treno verso Termini, Ostiense o Tiburtina e proseguire seguendo le indicazioni riportate sopra.</p>
+   </div>
+  </details>
+ </div>
+ <div class="venue-card">
+  <details open>
+   <summary>In auto</summary>
+   <div class="venue-content">
+    <p><strong>Dal Grande Raccordo Anulare (GRA):</strong> prendere l'uscita 6 Flaminia e seguire le indicazioni per lo Stadio — Foro Italico.</p>
+    <p><strong>Dall'autostrada A1 (Milano–Bologna–Firenze):</strong> raggiungere il GRA in direzione Flaminia e seguire le indicazioni per lo stadio.</p>
+    <p><strong>Dall'autostrada A24–A25 (Pescara–Teramo–L'Aquila):</strong> raggiungere il GRA in direzione A1.</p>
+    <p><strong>Dall'autostrada A2 (Napoli):</strong> raggiungere il GRA in direzione A1.</p>
+   </div>
+  </details>
+ </div>
+ <div class="venue-card">
+  <details>
+   <summary>Accessibilità</summary>
+   <div class="venue-content"><p>Per informazioni aggiornate su ingressi, posti riservati e servizi di accessibilità, verificare direttamente con lo stadio e con l'organizzatore prima dell'acquisto.</p></div>
+  </details>
+ </div>
+ <div class="venue-card">
+  <details>
+   <summary>Alloggi nelle vicinanze</summary>
+   <div class="venue-content"><p>Puoi cercare strutture ricettive vicino allo Stadio Olimpico tramite <a class="venue-link" href="https://www.google.com/maps/search/hotels+near+Stadio+Olimpico+Roma" target="_blank" rel="noopener">Google Maps ↗</a>.</p></div>
+  </details>
+ </div>
+</section>
+
 </main>
 <footer><div class="wrap foot"><div><strong>SHIVA LIVE</strong><div>12 LUGLIO 2027 · ROMA</div></div><div><a href="index.html">Torna agli eventi</a>　·　<a href="#settori">Settori e prezzi</a></div></div></footer>
 <script>
