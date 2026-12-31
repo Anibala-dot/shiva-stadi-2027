@@ -33,6 +33,22 @@ footer{background:#fff;border-top:1px solid var(--line);padding:25px 0;color:#58
 .venue-link{color:var(--blue);font-weight:700}.venue-popular{display:inline-block;background:#f20b69;color:#fff;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:700;margin:0 0 10px}
 .venue-address{color:var(--ink)}.rating-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.stars{color:#e9ad00;letter-spacing:2px;white-space:nowrap}
 
+
+.shiva-event-banner{position:relative;background:#050505;color:#fff;min-height:340px;margin:0 0 26px;padding:42px 22px 38px;border-radius:0;display:flex;justify-content:center;align-items:center}
+.shiva-event-inner{width:min(100%,760px);text-align:center;padding:0 10px}
+.shiva-event-title{font-size:clamp(38px,6vw,58px);font-weight:700;margin:0 0 18px}
+.shiva-event-rating{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 24px}
+.shiva-event-rating span{font-size:clamp(28px,4.5vw,42px);letter-spacing:3px;color:#f4b400}
+.shiva-event-rating small{font-size:clamp(19px,3vw,27px);color:#fff}
+.shiva-event-detail{display:flex;align-items:center;justify-content:center;gap:15px;font-size:clamp(17px,2.8vw,28px);margin:13px 0}
+.shiva-event-detail a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.event-symbol{font-size:30px;line-height:1;color:#fff}.event-symbol.pin{font-size:35px}
+.shiva-return{display:inline-block;color:#fff;text-decoration:none;font-size:clamp(17px,2.7vw,27px);margin-top:25px;text-align:left}
+.shiva-return:hover{text-decoration:underline}
+.shiva-favourite{position:absolute;right:max(24px,calc((100% - 1080px)/2));bottom:-38px;width:82px;height:82px;border:0;border-radius:50%;background:#fff;color:#111;box-shadow:0 4px 16px #0002;font-size:52px;line-height:1;cursor:pointer;z-index:2}
+.shiva-favourite[aria-pressed=true]{color:#d91552}
+@media(max-width:600px){.shiva-event-banner{min-height:330px;padding:38px 14px 34px;margin-bottom:34px}.shiva-event-detail{gap:10px}.shiva-event-rating{gap:12px}.shiva-favourite{width:68px;height:68px;right:18px;bottom:-32px;font-size:44px}}
+
 </style>
 </head>
 <body>
@@ -40,6 +56,17 @@ footer{background:#fff;border-top:1px solid var(--line);padding:25px 0;color:#58
 <header><div class="wrap head"><a class="logo" href="index.html">SHIVA<span> LIVE</span></a><button class="menu" aria-expanded="false" aria-controls="mainnav" aria-label="Apri menu">☰</button><nav class="nav" id="mainnav" aria-label="Navigazione principale"><a href="index.html" aria-current="page">Home</a><a href="#eventi">Eventi</a><a href="#info">Informazioni</a><a class="nav-ticket" href="tickets.html">Biglietti</a></nav></div></header>
 <div class="subnav"><div class="wrap"><a href="#eventi">Concerti</a><a href="#info">Informazioni evento</a><a href="tickets.html">Prezzi e settori</a><a href="tickets.html#richiesta">Richiesta biglietti</a></div></div>
 <main class="wrap">
+
+<section class="shiva-event-banner" aria-label="Dettagli evento SHIVA">
+ <div class="shiva-event-inner">
+  <div class="shiva-event-title">SHIVA</div>
+  <div class="shiva-event-rating" aria-label="Valutazione 4,5 su 5, 299 recensioni"><span>★★★★◐</span><small>(299)</small></div>
+  <div class="shiva-event-detail"><span class="event-symbol" aria-hidden="true">▣</span><span>Lunedì 12 luglio 2027&nbsp; | &nbsp;21:00</span></div>
+  <div class="shiva-event-detail"><span class="event-symbol pin" aria-hidden="true">♧</span><span>ROMA | <a href="https://www.google.com/maps/search/?api=1&query=Stadio+Olimpico+Roma" target="_blank" rel="noopener">Stadio Olimpico</a></span></div>
+  <a class="shiva-return" href="index.html#eventi">‹ &nbsp;Torna all'elenco delle date</a>
+ </div>
+ <button class="shiva-favourite" type="button" aria-label="Aggiungi SHIVA ai preferiti" aria-pressed="false">♡</button>
+</section>
 <div class="crumb">Home　›　Concerti　›　Roma</div>
 <section class="official-banner" aria-label="Banner SHIVA STADI 2027"><img src="https://www.friendsandpartners.it/res/images/tours/20261218_133351_WYBx2jUJg6JpawsyXI4Zb8PVOFh3A00jFDW859yZ.jpg" alt="SHIVA STADI 2027 — immagine promozionale ufficiale"></section>
 <section class="hero"><div class="hero-content"><div class="eyebrow">Concerto · Roma · 2027</div><h1>SHIVA</h1><p>12 luglio 2027 · Stadio Olimpico · Ore 21:00</p><a class="btn" href="tickets.html">Scopri i biglietti　→</a></div></section>
@@ -86,5 +113,8 @@ footer{background:#fff;border-top:1px solid var(--line);padding:25px 0;color:#58
 <footer><div class="wrap foot"><div><strong>SHIVA LIVE</strong><div>12 LUGLIO 2027 · ROMA</div></div><div><a href="tickets.html">Biglietti</a>　·　<a href="#info">Informazioni</a></div></div></footer>
 <script>
 const b=document.querySelector(".menu"),n=document.querySelector(".nav");b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",String(o));b.setAttribute("aria-label",o?"Chiudi menu":"Apri menu");b.textContent=o?"×":"☰"});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{n.classList.remove("open");b.setAttribute("aria-expanded","false");b.textContent="☰"}));
+</script>
+<script>
+document.querySelectorAll(".shiva-favourite").forEach(button=>button.addEventListener("click",()=>{const active=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(active));button.textContent=active?"♥":"♡";button.setAttribute("aria-label",active?"Rimuovi SHIVA dai preferiti":"Aggiungi SHIVA ai preferiti")}));
 </script>
 </body></html>
