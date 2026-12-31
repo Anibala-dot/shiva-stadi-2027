@@ -83,7 +83,7 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
    <img class="official-map-frame" src="seatmap_full.png" alt="Pianta dello Stadio Olimpico con settori e aree Prato, Prato Gold e PALCO" loading="lazy" style="height:auto;max-height:none;min-height:0;object-fit:contain">
   </div>
  </div>
- <p id="map-selection" class="map-hint" aria-live="polite">Tocca una sezione colorata sulla pianta per vedere il settore. Tocca due volte la stessa sezione per aprire i posti.</p>
+ <p id="map-selection" class="map-hint" aria-live="polite">Tocca una sezione colorata sulla pianta per selezionarla.</p>
  <section id="seat-detail" class="note" hidden aria-live="polite" style="margin-top:12px">
   <button type="button" id="seat-back" style="float:right;padding:6px 10px;border:1px solid #ccd4dc;background:#fff;border-radius:4px">← Indietro</button>
   <strong id="seat-title">Disponibilità posti</strong>
@@ -133,12 +133,6 @@ data.forEach(([name,price,color])=>{
  const radio=document.createElement("span");radio.className="ticket-radio";radio.setAttribute("aria-hidden","true");
  btn.append(swatch,label,cost,radio);
  btn.addEventListener("click",()=>select(name,price,btn));
- btn.addEventListener("dblclick",ev=>{ev.preventDefault();openSeatDetail(name);});
- let tapTimer=null;
- btn.addEventListener("touchend",ev=>{
-  if(tapTimer){clearTimeout(tapTimer);tapTimer=null;openSeatDetail(name);}
-  else{tapTimer=setTimeout(()=>{tapTimer=null;},330);}
- },{passive:true});
  list.append(btn);
 });
 function openSeatDetail(name){
@@ -192,17 +186,13 @@ for(const [section,position] of Object.entries(HOT)){
  hotspot.style.left=position[0]+"%";hotspot.style.top=position[1]+"%";
  hotspot.style.background=HOT_COL[section]||"transparent";
  hotspot.addEventListener("click",()=>handleSectionTap(section,hotspot));
- hotspot.addEventListener("dblclick",event=>{event.preventDefault();openSeatDetail(section);});
  mapLayer.append(hotspot);
 }
 function handleSectionTap(section,button){
- const now=Date.now();
- if(section===lastHot&&now-lastHotAt<420){lastHot="";lastHotAt=0;openSeatDetail(section);return;}
- lastHot=section;lastHotAt=now;
  document.querySelectorAll(".map-hotspot-layer .hot").forEach(el=>el.classList.remove("on"));
  button.classList.add("on");
  const price=PRICES[section];
- document.getElementById("map-selection").textContent="Settore "+section+" · Prezzo: "+(price?money(price):"non ancora associato")+". Tocca una sezione per selezionarla.";
+ document.getElementById("map-selection").textContent="Settore "+section+" · Prezzo: "+(price?money(price):"non ancora associato")+". Tocca una sezione colorata sulla pianta per selezionarla.";
 }
 function openSeatDetail(section){
  const detail=document.getElementById("seat-detail");
