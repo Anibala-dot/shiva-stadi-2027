@@ -73,6 +73,11 @@ footer{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size
  <div class="map-viewport" aria-label="Pianta dello stadio">
   <img class="official-map-frame" src="seatmap_full.png" alt="Pianta dello Stadio Olimpico con settori e aree Prato, Prato Gold e PALCO" loading="lazy" style="height:auto;max-height:none;min-height:0;object-fit:contain">
  </div>
+ <section id="seat-detail" class="note" hidden aria-live="polite" style="margin-top:12px">
+  <button type="button" id="seat-back" style="float:right;padding:6px 10px;border:1px solid #ccd4dc;background:#fff;border-radius:4px">← Indietro</button>
+  <strong id="seat-title">Disponibilità posti</strong>
+  <p id="seat-message" style="margin:6px 0 0">Seleziona un settore.</p>
+ </section>
  <div class="note" style="margin-top:14px"><strong>Pacchetti VIP — SHIVA Roma</strong><br><b>Early Entry Prato Gold · €145</b>: 1 biglietto Prato Gold e ingresso anticipato riservato con staff dedicato.<br><b>Early Entry Platinum – Prato Gold · €175</b>: include quanto previsto dall’Early Entry, più un gadget esclusivo in edizione limitata.<br><small>Non è prevista un’area separata all’interno del Prato Gold. L’artista non partecipa alle attività del pacchetto. Commissioni escluse.</small></div>
 </div></div></section>
 <div class="note" id="note"><strong>Informazioni importanti:</strong> le disponibilità non sono aggiornate in tempo reale. Tutti i settori sono da confermare. Il prezzo finale e le modalità di acquisto saranno comunicati via email. Questo sito non effettua pagamenti né conferma prenotazioni.</div>
@@ -117,7 +122,23 @@ data.forEach(([name,price,color])=>{
  const radio=document.createElement("span");radio.className="ticket-radio";radio.setAttribute("aria-hidden","true");
  btn.append(swatch,label,cost,radio);
  btn.addEventListener("click",()=>select(name,price,btn));
+ btn.addEventListener("dblclick",ev=>{ev.preventDefault();openSeatDetail(name);});
+ let tapTimer=null;
+ btn.addEventListener("touchend",ev=>{
+  if(tapTimer){clearTimeout(tapTimer);tapTimer=null;openSeatDetail(name);}
+  else{tapTimer=setTimeout(()=>{tapTimer=null;},330);}
+ },{passive:true});
  list.append(btn);
+});
+function openSeatDetail(name){
+ const detail=document.getElementById("seat-detail");
+ document.getElementById("seat-title").textContent="Disponibilità posti — "+name;
+ document.getElementById("seat-message").textContent="La sezione è stata aperta. I dati dettagliati dei posti per questa categoria non sono presenti nella parte di codice ricevuta, quindi non mostro posti o disponibilità inventati.";
+ detail.hidden=false;
+ detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.getElementById("seat-back").addEventListener("click",()=>{
+ document.getElementById("seat-detail").hidden=true;
 });
 function select(name,price,button){
  chosen={name,price};
